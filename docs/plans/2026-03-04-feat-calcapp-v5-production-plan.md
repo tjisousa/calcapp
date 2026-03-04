@@ -499,7 +499,21 @@ Vite 7, React 19, TypeScript 5.7, React Router 7, Vitest 4, Playwright, Recharts
 
 **Commit:** "docs: add architecture, testing, deployment, and API documentation"
 
-### Step 13: Bundle analysis + final audit
+### Step 13: Improve mobile design and responsiveness
+
+Polish the frontend design for mobile devices:
+
+1. **Mobile navigation** — improve nav layout with horizontal scrolling and proper spacing on small screens
+2. **Expense items** — card-style stacking layout on mobile with better visual hierarchy
+3. **Dashboard toolbar** — stack Export CSV button and search bar properly on mobile
+4. **Budget page** — improve budget row layout on small screens with full-width inputs
+5. **Charts page** — ensure charts container is responsive and doesn't overflow
+6. **General polish** — improve empty states, button hover states, and micro-interactions
+7. **Dark mode refinements** — ensure consistent styling across all components in dark mode
+
+**Commit:** "style: improve mobile responsiveness and design polish"
+
+### Step 14: Bundle analysis + final audit
 
 Run bundle analysis:
 ```bash
