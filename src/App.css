@@ -1,3 +1,27 @@
+:root, [data-theme="light"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f5f5f5;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666666;
+  --border: #e0e0e0;
+  --accent: #3b82f6;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --success: #22c55e;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #2d2d2d;
+  --text-primary: #f5f5f5;
+  --text-secondary: #a0a0a0;
+  --border: #404040;
+  --accent: #60a5fa;
+  --danger: #f87171;
+  --warning: #fbbf24;
+  --success: #4ade80;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -6,8 +30,8 @@
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: #f5f5f5;
-  color: #333;
+  background: var(--bg-secondary);
+  color: var(--text-primary);
 }
 
 .app {
@@ -21,7 +45,7 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 1rem 0;
-  border-bottom: 2px solid #eee;
+  border-bottom: 2px solid var(--border);
   margin-bottom: 2rem;
 }
 
@@ -32,11 +56,12 @@ body {
 .nav-links {
   display: flex;
   gap: 1rem;
+  align-items: center;
 }
 
 .nav-links a {
   text-decoration: none;
-  color: #0066cc;
+  color: var(--accent);
   font-weight: 500;
 }
 
@@ -46,6 +71,17 @@ body {
 
 .main {
   padding: 1rem 0;
+}
+
+/* Theme Toggle */
+.theme-toggle {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  font-size: 1.1rem;
+  line-height: 1;
 }
 
 /* Form */
@@ -70,13 +106,15 @@ body {
 .form-group input,
 .form-group select {
   padding: 0.5rem;
-  border: 1px solid #ccc;
+  border: 1px solid var(--border);
   border-radius: 4px;
   font-size: 1rem;
+  background: var(--bg-primary);
+  color: var(--text-primary);
 }
 
 .form-error {
-  color: #cc0000;
+  color: var(--danger);
   font-size: 0.85rem;
 }
 
@@ -89,23 +127,23 @@ body {
 }
 
 .btn-primary {
-  background: #0066cc;
+  background: var(--accent);
   color: white;
 }
 
 .btn-primary:hover {
-  background: #0052a3;
+  opacity: 0.9;
 }
 
 .btn-danger {
-  background: #cc0000;
+  background: var(--danger);
   color: white;
   font-size: 0.85rem;
   padding: 0.25rem 0.5rem;
 }
 
 .btn-danger:hover {
-  background: #a30000;
+  opacity: 0.9;
 }
 
 /* Expense List */
@@ -114,9 +152,9 @@ body {
   font-weight: 600;
   margin-bottom: 1rem;
   padding: 0.75rem;
-  background: white;
+  background: var(--bg-primary);
   border-radius: 4px;
-  border: 1px solid #eee;
+  border: 1px solid var(--border);
 }
 
 .expense-list {
@@ -130,9 +168,9 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 0.75rem;
-  background: white;
+  background: var(--bg-primary);
   border-radius: 4px;
-  border: 1px solid #eee;
+  border: 1px solid var(--border);
 }
 
 .expense-item-info {
@@ -146,18 +184,18 @@ body {
 }
 
 .expense-item-info span {
-  color: #666;
+  color: var(--text-secondary);
   font-size: 0.85rem;
 }
 
 .empty-state {
   text-align: center;
   padding: 3rem 1rem;
-  color: #666;
+  color: var(--text-secondary);
 }
 
 .empty-state a {
-  color: #0066cc;
+  color: var(--accent);
 }
 
 /* Search Bar */
@@ -171,9 +209,11 @@ body {
 .search-bar input {
   flex: 1;
   padding: 0.5rem;
-  border: 1px solid #ccc;
+  border: 1px solid var(--border);
   border-radius: 4px;
   font-size: 1rem;
+  background: var(--bg-primary);
+  color: var(--text-primary);
 }
 
 .search-bar label {
@@ -191,17 +231,18 @@ body {
 
 .sort-controls button {
   padding: 0.25rem 0.75rem;
-  border: 1px solid #ccc;
+  border: 1px solid var(--border);
   border-radius: 4px;
-  background: white;
+  background: var(--bg-primary);
+  color: var(--text-primary);
   cursor: pointer;
   font-size: 0.85rem;
 }
 
 .sort-controls button[aria-pressed="true"] {
-  background: #0066cc;
+  background: var(--accent);
   color: white;
-  border-color: #0066cc;
+  border-color: var(--accent);
 }
 
 /* Monthly Summary */
@@ -215,8 +256,8 @@ body {
 
 .monthly-summary details {
   margin-bottom: 0.5rem;
-  background: white;
-  border: 1px solid #eee;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
   border-radius: 4px;
 }
 
@@ -227,7 +268,7 @@ body {
 }
 
 .monthly-summary summary:hover {
-  background: #f9f9f9;
+  background: var(--bg-secondary);
 }
 
 .monthly-summary ul {
@@ -237,7 +278,7 @@ body {
 
 .monthly-summary li {
   padding: 0.25rem 0;
-  color: #555;
+  color: var(--text-secondary);
 }
 
 /* Category Manager */
@@ -251,15 +292,15 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 0.5rem 0.75rem;
-  background: white;
-  border: 1px solid #eee;
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
   border-radius: 4px;
   margin-bottom: 0.25rem;
 }
 
 /* Focus styles for keyboard navigation */
 *:focus-visible {
-  outline: 2px solid #0066cc;
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
