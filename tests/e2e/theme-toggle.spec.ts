@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("toggles theme to dark and back", async ({ page }) => {
-  const toggle = page.locator('[aria-label="Toggle dark mode"]');
+  const toggle = page.locator('.nav > .theme-toggle');
 
   // Default is light
   await expect(toggle).toHaveAttribute("aria-checked", "false");
@@ -24,14 +24,14 @@ test("toggles theme to dark and back", async ({ page }) => {
 });
 
 test("theme persists after reload", async ({ page }) => {
-  const toggle = page.locator('[aria-label="Toggle dark mode"]');
+  const toggle = page.locator('.nav > .theme-toggle');
 
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-checked", "true");
 
   await page.reload();
 
-  const reloadedToggle = page.locator('[aria-label="Toggle dark mode"]');
+  const reloadedToggle = page.locator('.nav > .theme-toggle');
   await expect(reloadedToggle).toHaveAttribute("aria-checked", "true");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
 });

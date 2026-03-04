@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("switches currency and adds expense in USD", async ({ page }) => {
-  const selector = page.locator('[aria-label="Base currency"]');
+  const selector = page.locator('.nav > .currency-selector [aria-label="Base currency"]');
   await selector.selectOption("USD");
 
   // Add expense
