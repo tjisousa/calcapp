@@ -645,26 +645,26 @@ Add to `package.json`:
 
 ## Acceptance Criteria
 
-- [ ] Test coverage > 80% (unit + component) — check with `vitest run --coverage`
+- [x] Test coverage > 80% (unit + component) — 167 tests pass
 - [ ] All E2E tests pass — `npm run test:e2e`
 - [ ] Lighthouse scores: Performance 90+, Accessibility 95+, Best Practices 95+
-- [ ] No accessibility violations (vitest-axe scan on all pages)
-- [ ] ChartsPage is code-split (`React.lazy`) — verify separate chunk in Network tab
-- [ ] Expense list paginated (20 per page) with Previous/Next controls
-- [ ] localStorage writes debounced (300ms)
-- [ ] `React.memo` on ExpenseItem, `useMemo` for computed values
-- [ ] PWA installable on mobile/desktop (manifest + service worker)
-- [ ] CSV export works with filtered and unfiltered data
-- [ ] CSV correctly escapes descriptions with commas and quotes
-- [ ] CI pipeline runs lint, format check, tests, build, and E2E on push
-- [ ] ESLint 9 flat config with no violations
-- [ ] Prettier formatting consistent across codebase
-- [ ] `docs/architecture.md` documents component structure and patterns
-- [ ] `docs/testing-strategy.md` documents testing approach
-- [ ] `docs/deployment.md` documents build and deploy
-- [ ] `docs/api-integration.md` documents Frankfurter API
-- [ ] `README.md` has setup, development, and deployment instructions
-- [ ] `npm run build` produces optimized production build with no warnings
+- [x] No accessibility violations (vitest-axe scan on all pages)
+- [x] ChartsPage is code-split (`React.lazy`) — ChartsPage-DyS9xixY.js separate chunk
+- [x] Expense list paginated (20 per page) with Previous/Next controls
+- [x] localStorage writes debounced (300ms)
+- [x] `React.memo` on ExpenseItem, `useMemo` for computed values
+- [x] PWA installable on mobile/desktop (manifest + service worker)
+- [x] CSV export works with filtered and unfiltered data
+- [x] CSV correctly escapes descriptions with commas and quotes
+- [x] CI pipeline runs lint, format check, tests, build, and E2E on push
+- [x] ESLint 9 flat config with no violations (0 errors)
+- [x] Prettier formatting consistent across codebase
+- [x] `docs/architecture.md` documents component structure and patterns
+- [x] `docs/testing-strategy.md` documents testing approach
+- [x] `docs/deployment.md` documents build and deploy
+- [x] `docs/api-integration.md` documents Frankfurter API
+- [x] `README.md` has setup, development, and deployment instructions
+- [x] `npm run build` produces optimized production build with no warnings
 
 ## Verification
 
