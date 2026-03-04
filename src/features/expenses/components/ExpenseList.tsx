@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import type { Expense } from '../types/expense';
 import ExpenseItem from './ExpenseItem';
-import SearchBar from './SearchBar';
+import SearchBar from '../../../shared/components/SearchBar';
 
 type SortField = 'date' | 'amount' | 'category';
 type SortDirection = 'asc' | 'desc';

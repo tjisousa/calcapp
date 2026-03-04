@@ -1,8 +1,8 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
-import ExpenseList from '../../src/components/ExpenseList';
-import type { Expense } from '../../src/types/expense';
+import ExpenseList from '../../src/features/expenses/components/ExpenseList';
+import type { Expense } from '../../src/features/expenses/types/expense';
 
 const mockExpenses: Expense[] = [
   {

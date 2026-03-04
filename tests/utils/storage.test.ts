@@ -1,5 +1,5 @@
-import { getExpenses, saveExpenses, getSchemaVersion, getCategories, saveCategories } from '../../src/utils/storage';
-import type { Expense } from '../../src/types/expense';
+import { getExpenses, saveExpenses, getSchemaVersion, getCategories, saveCategories } from '../../src/shared/services/LocalStorageService';
+import type { Expense } from '../../src/features/expenses/types/expense';
 
 describe('StorageService', () => {
   beforeEach(() => {

@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import SearchBar from '../../src/components/SearchBar';
+import SearchBar from '../../src/shared/components/SearchBar';
 
 describe('SearchBar', () => {
   it('renders an input with label', () => {

@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import CategoryManager from '../../src/components/CategoryManager';
+import CategoryManager from '../../src/features/categories/components/CategoryManager';
 
 describe('CategoryManager', () => {
   beforeEach(() => {

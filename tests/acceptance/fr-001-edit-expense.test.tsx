@@ -1,8 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
-import ExpenseItem from '../../src/components/ExpenseItem';
+import ExpenseItem from '../../src/features/expenses/components/ExpenseItem';
 import EditExpense from '../../src/pages/EditExpense';
-import type { Expense } from '../../src/types/expense';
+import type { Expense } from '../../src/features/expenses/types/expense';
 
 const STORAGE_KEY = 'calcapp-data';
 

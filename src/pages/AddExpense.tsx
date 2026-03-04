@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router';
-import type { Expense } from '../types/expense';
-import { getExpenses, saveExpenses, getCategories } from '../utils/storage';
-import ExpenseForm from '../components/ExpenseForm';
+import type { Expense } from '../features/expenses/types/expense';
+import { getExpenses, saveExpenses, getCategories } from '../shared/services/LocalStorageService';
+import ExpenseForm from '../features/expenses/components/ExpenseForm';
 
 export default function AddExpense() {
   const navigate = useNavigate();

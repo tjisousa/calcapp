@@ -1,5 +1,5 @@
 import { createBrowserRouter, RouterProvider } from 'react-router';
-import Layout from './components/Layout';
+import Layout from './shared/components/Layout';
 import Dashboard from './pages/Dashboard';
 import AddExpense from './pages/AddExpense';
 import EditExpense from './pages/EditExpense';

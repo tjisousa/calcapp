@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
-import MonthlySummary from '../../src/components/MonthlySummary';
-import type { Expense } from '../../src/types/expense';
+import MonthlySummary from '../../src/features/expenses/components/MonthlySummary';
+import type { Expense } from '../../src/features/expenses/types/expense';
 
 const mockExpenses: Expense[] = [
   {

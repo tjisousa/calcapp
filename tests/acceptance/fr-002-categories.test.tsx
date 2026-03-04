@@ -1,8 +1,8 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
-import CategoryManager from '../../src/components/CategoryManager';
-import { getCategories, getExpenses } from '../../src/utils/storage';
-import type { Expense } from '../../src/types/expense';
+import CategoryManager from '../../src/features/categories/components/CategoryManager';
+import { getCategories, getExpenses } from '../../src/shared/services/LocalStorageService';
+import type { Expense } from '../../src/features/expenses/types/expense';
 
 const STORAGE_KEY = 'calcapp-data';
 

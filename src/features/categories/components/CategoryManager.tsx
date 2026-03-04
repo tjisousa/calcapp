@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { getCategories, saveCategories, getExpenses, saveExpenses } from '../utils/storage';
+import { getCategories, saveCategories, getExpenses, saveExpenses } from '../../../shared/services/LocalStorageService';
 
 export default function CategoryManager() {
   const [categories, setCategories] = useState<string[]>(() => getCategories());

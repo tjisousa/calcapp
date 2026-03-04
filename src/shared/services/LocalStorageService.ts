@@ -1,5 +1,5 @@
-import type { Expense, StorageSchema } from '../types/expense';
-import { DEFAULT_CATEGORIES } from '../types/expense';
+import type { Expense, StorageSchema } from '../../features/expenses/types/expense';
+import { DEFAULT_CATEGORIES } from '../../features/expenses/types/expense';
 
 const STORAGE_KEY = 'calcapp-data';
 const SCHEMA_VERSION = 2;

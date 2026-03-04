@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import ExpenseForm from '../../src/components/ExpenseForm';
-import type { Expense } from '../../src/types/expense';
+import ExpenseForm from '../../src/features/expenses/components/ExpenseForm';
+import type { Expense } from '../../src/features/expenses/types/expense';
 
 function todayISO(): string {
   const d = new Date();
