@@ -1,4 +1,4 @@
-import { Link, Outlet } from 'react-router';
+import { NavLink, Outlet } from 'react-router';
 import { ThemeToggle } from '../../features/theme';
 import { CurrencySelector } from '../../features/currency';
 
@@ -8,14 +8,14 @@ export default function Layout() {
       <nav className="nav">
         <h1>CalcApp</h1>
         <div className="nav-links">
-          <Link to="/">Dashboard</Link>
-          <Link to="/add">Add Expense</Link>
-          <Link to="/budget">Budget</Link>
-          <Link to="/charts">Charts</Link>
-          <Link to="/categories">Categories</Link>
-          <CurrencySelector />
-          <ThemeToggle />
+          <NavLink to="/" end>Dashboard</NavLink>
+          <NavLink to="/add">Add Expense</NavLink>
+          <NavLink to="/budget">Budget</NavLink>
+          <NavLink to="/charts">Charts</NavLink>
+          <NavLink to="/categories">Categories</NavLink>
         </div>
+        <CurrencySelector />
+        <ThemeToggle />
       </nav>
       <main className="main">
         <Outlet />

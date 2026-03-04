@@ -48,7 +48,7 @@ export default function CategoryManager() {
   }
 
   return (
-    <div>
+    <div className="category-manager">
       <h2>Manage Categories</h2>
 
       {error && <p role="alert">{error}</p>}

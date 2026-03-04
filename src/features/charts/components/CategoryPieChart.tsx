@@ -2,7 +2,7 @@ import { useMemo } from 'react';
 import { PieChart, Pie, Cell, Legend, Tooltip, ResponsiveContainer } from 'recharts';
 import type { Expense } from '../../expenses/types/expense';
 
-const COLORS = ['#3b82f6', '#ef4444', '#22c55e', '#f59e0b', '#8b5cf6', '#ec4899', '#14b8a6', '#f97316'];
+const COLORS = ['#C0533E', '#4A7C59', '#C68B2C', '#5B7FA5', '#8B6E99', '#D4856A', '#5E9B8A', '#B08D4E'];
 
 interface CategoryPieChartProps {
   expenses: Expense[];

@@ -93,7 +93,7 @@ export default function ExpenseForm({ onSubmit, initialExpense, categories }: Ex
 
       <div>
         <label htmlFor="expense-amount">Amount</label>
-        <div style={{ display: 'flex', gap: '0.5rem' }}>
+        <div className="amount-row">
           <input
             id="expense-amount"
             type="number"
@@ -102,7 +102,6 @@ export default function ExpenseForm({ onSubmit, initialExpense, categories }: Ex
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
             aria-describedby={error ? 'form-error' : undefined}
-            style={{ flex: 1 }}
           />
           <select
             value={currency}
