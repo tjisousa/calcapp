@@ -1,22 +1,20 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo } from "react";
 
 export function usePagination<T>(items: T[], pageSize = 20) {
   const [page, setPage] = useState(1);
-  const totalPages = Math.ceil(items.length / pageSize);
+  const totalPages = Math.max(1, Math.ceil(items.length / pageSize));
+
+  // Clamp page to valid range when items change
+  const safePage = Math.min(page, totalPages);
 
   const paginatedItems = useMemo(
-    () => items.slice((page - 1) * pageSize, page * pageSize),
-    [items, page, pageSize],
+    () => items.slice((safePage - 1) * pageSize, safePage * pageSize),
+    [items, safePage, pageSize],
   );
-
-  // Reset to page 1 when items change
-  useEffect(() => {
-    setPage(1);
-  }, [items.length]);
 
   return {
     items: paginatedItems,
-    page,
+    page: safePage,
     totalPages,
     setPage,
     totalItems: items.length,

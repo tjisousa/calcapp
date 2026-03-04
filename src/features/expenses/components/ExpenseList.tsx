@@ -28,22 +28,16 @@ export default function ExpenseList({ expenses, onDelete }: ExpenseListProps) {
   const [sortDirection, setSortDirection] = useState<SortDirection>("desc");
   const [searchQuery, setSearchQuery] = useState("");
 
-  if (expenses.length === 0) {
-    return (
-      <div className="expense-list-empty">
-        <p>
-          No expenses yet. <Link to="/add">Add your first!</Link>
-        </p>
-      </div>
-    );
-  }
-
   // Filter
-  const filtered = searchQuery
-    ? expenses.filter((e) =>
-        e.description.toLowerCase().includes(searchQuery.toLowerCase()),
-      )
-    : expenses;
+  const filtered = useMemo(
+    () =>
+      searchQuery
+        ? expenses.filter((e) =>
+            e.description.toLowerCase().includes(searchQuery.toLowerCase()),
+          )
+        : expenses,
+    [expenses, searchQuery],
+  );
 
   // Sort
   const sorted = useMemo(
@@ -59,8 +53,12 @@ export default function ExpenseList({ expenses, onDelete }: ExpenseListProps) {
     [filtered, sortField, sortDirection],
   );
 
-  const { items: paginatedExpenses, page, totalPages, setPage } =
-    usePagination(sorted, 20);
+  const {
+    items: paginatedExpenses,
+    page,
+    totalPages,
+    setPage,
+  } = usePagination(sorted, 20);
 
   const total = useMemo(
     () =>
@@ -79,6 +77,16 @@ export default function ExpenseList({ expenses, onDelete }: ExpenseListProps) {
       setSortField(field);
       setSortDirection("asc");
     }
+  }
+
+  if (expenses.length === 0) {
+    return (
+      <div className="expense-list-empty">
+        <p>
+          No expenses yet. <Link to="/add">Add your first!</Link>
+        </p>
+      </div>
+    );
   }
 
   return (

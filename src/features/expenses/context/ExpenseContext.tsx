@@ -45,7 +45,8 @@ export function ExpenseProvider({ children }: { children: ReactNode }) {
 
   // Debounced sync to localStorage
   const saveExpenses = useCallback(
-    (expenses: ExpenseState["expenses"]) => storageService.saveExpenses(expenses),
+    (expenses: ExpenseState["expenses"]) =>
+      storageService.saveExpenses(expenses),
     [],
   );
   useDebouncedStorage("expenses", saveExpenses, state.expenses);
