@@ -29,6 +29,7 @@ describe('BudgetSettings', () => {
   });
 
   it('saves a budget when clicking Save', () => {
+    vi.useFakeTimers();
     renderSettings();
     const foodInput = screen.getByLabelText(/budget for food/i);
     fireEvent.change(foodInput, { target: { value: '200' } });
@@ -36,10 +37,14 @@ describe('BudgetSettings', () => {
     const saveButtons = screen.getAllByRole('button', { name: /save/i });
     fireEvent.click(saveButtons[0]!);
 
+    // Debounced write — advance timers
+    vi.advanceTimersByTime(300);
+
     // Verify it persisted
     const stored = JSON.parse(localStorage.getItem('calcapp-data')!);
     expect(stored.budgets).toHaveLength(1);
     expect(stored.budgets[0].category).toBe('Food');
     expect(stored.budgets[0].limit).toBe(200);
+    vi.useRealTimers();
   });
 });

@@ -1,5 +1,6 @@
-import { Link } from 'react-router';
-import type { Expense } from '../types/expense';
+import { memo } from "react";
+import { Link } from "react-router";
+import type { Expense } from "../types/expense";
 
 interface ExpenseItemProps {
   expense: Expense;
@@ -7,20 +8,23 @@ interface ExpenseItemProps {
 }
 
 const CURRENCY_SYMBOLS: Record<string, string> = {
-  EUR: '\u20AC',
-  USD: '$',
-  GBP: '\u00A3',
-  CHF: 'CHF\u00A0',
+  EUR: "\u20AC",
+  USD: "$",
+  GBP: "\u00A3",
+  CHF: "CHF\u00A0",
 };
 
-export default function ExpenseItem({ expense, onDelete }: ExpenseItemProps) {
+export default memo(function ExpenseItem({
+  expense,
+  onDelete,
+}: ExpenseItemProps) {
   const handleDelete = () => {
-    if (window.confirm('Are you sure?')) {
+    if (window.confirm("Are you sure?")) {
       onDelete(expense.id);
     }
   };
 
-  const symbol = CURRENCY_SYMBOLS[expense.currency] ?? '';
+  const symbol = CURRENCY_SYMBOLS[expense.currency] ?? "";
   const formattedAmount = `${symbol}${expense.amount.toFixed(2)}`;
   const isRecurring = !!expense.recurring;
 
@@ -29,7 +33,12 @@ export default function ExpenseItem({ expense, onDelete }: ExpenseItemProps) {
       <span className="expense-amount">{formattedAmount}</span>
       <span className="expense-description">
         {expense.description}
-        {isRecurring && <span className="recurring-badge" title="Recurring expense"> ↻</span>}
+        {isRecurring && (
+          <span className="recurring-badge" title="Recurring expense">
+            {" "}
+            ↻
+          </span>
+        )}
       </span>
       <span className="expense-category">{expense.category}</span>
       <span className="expense-date">{expense.date}</span>
@@ -39,4 +48,4 @@ export default function ExpenseItem({ expense, onDelete }: ExpenseItemProps) {
       </button>
     </li>
   );
-}
+});
