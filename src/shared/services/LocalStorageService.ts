@@ -1,8 +1,6 @@
 import type { Expense, StorageSchema } from '../../features/expenses/types/expense';
-import { DEFAULT_CATEGORIES } from '../../features/expenses/types/expense';
-
-const STORAGE_KEY = 'calcapp-data';
-const SCHEMA_VERSION = 2;
+import type { StorageService } from './StorageService';
+import { STORAGE_KEY, SCHEMA_VERSION, DEFAULT_CATEGORIES } from '../constants';
 
 function readStorage(): StorageSchema {
   try {
@@ -31,26 +29,38 @@ function writeStorage(data: StorageSchema): void {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }
 
-export function getExpenses(): Expense[] {
-  return readStorage().expenses;
+export class LocalStorageService implements StorageService {
+  getExpenses(): Expense[] {
+    return readStorage().expenses;
+  }
+
+  saveExpenses(expenses: Expense[]): void {
+    const data = readStorage();
+    data.expenses = expenses;
+    writeStorage(data);
+  }
+
+  getCategories(): string[] {
+    return readStorage().categories;
+  }
+
+  saveCategories(categories: string[]): void {
+    const data = readStorage();
+    data.categories = categories;
+    writeStorage(data);
+  }
+
+  getSchemaVersion(): number {
+    return SCHEMA_VERSION;
+  }
 }
 
-export function saveExpenses(expenses: Expense[]): void {
-  const data = readStorage();
-  data.expenses = expenses;
-  writeStorage(data);
-}
+// Default instance for convenience
+export const storageService = new LocalStorageService();
 
-export function getCategories(): string[] {
-  return readStorage().categories;
-}
-
-export function saveCategories(categories: string[]): void {
-  const data = readStorage();
-  data.categories = categories;
-  writeStorage(data);
-}
-
-export function getSchemaVersion(): number {
-  return SCHEMA_VERSION;
-}
+// Named function exports for backward compatibility
+export const getExpenses = () => storageService.getExpenses();
+export const saveExpenses = (expenses: Expense[]) => storageService.saveExpenses(expenses);
+export const getCategories = () => storageService.getCategories();
+export const saveCategories = (categories: string[]) => storageService.saveCategories(categories);
+export const getSchemaVersion = () => storageService.getSchemaVersion();

@@ -1,4 +1,4 @@
-import CategoryManager from '../features/categories/components/CategoryManager';
+import { CategoryManager } from '../features/categories';
 
 export default function Categories() {
   return <CategoryManager />;

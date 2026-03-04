@@ -121,7 +121,7 @@ describe('ExpenseList', () => {
     );
 
     const deleteButtons = screen.getAllByRole('button', { name: /delete/i });
-    fireEvent.click(deleteButtons[0]);
+    fireEvent.click(deleteButtons[0]!);
 
     expect(confirmSpy).toHaveBeenCalledWith('Are you sure?');
     confirmSpy.mockRestore();
@@ -138,7 +138,7 @@ describe('ExpenseList', () => {
     );
 
     const deleteButtons = screen.getAllByRole('button', { name: /delete/i });
-    fireEvent.click(deleteButtons[1]);
+    fireEvent.click(deleteButtons[1]!);
 
     expect(confirmSpy).toHaveBeenCalledWith('Are you sure?');
     expect(onDelete).toHaveBeenCalledWith('2');
@@ -156,7 +156,7 @@ describe('ExpenseList', () => {
     );
 
     const deleteButtons = screen.getAllByRole('button', { name: /delete/i });
-    fireEvent.click(deleteButtons[0]);
+    fireEvent.click(deleteButtons[0]!);
 
     expect(confirmSpy).toHaveBeenCalledWith('Are you sure?');
     expect(onDelete).not.toHaveBeenCalled();

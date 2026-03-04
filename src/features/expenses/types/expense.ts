@@ -1,6 +1,8 @@
+import { DEFAULT_CATEGORIES as _DEFAULT_CATEGORIES, BASE_CURRENCY as _BASE_CURRENCY } from '../../../shared/constants';
+
 export type ExpenseId = string;
 export type CurrencyCode = 'EUR' | 'USD' | 'GBP' | 'CHF';
-export const BASE_CURRENCY: CurrencyCode = 'EUR';
+export const BASE_CURRENCY: CurrencyCode = _BASE_CURRENCY;
 
 export interface Expense {
   id: ExpenseId;
@@ -21,7 +23,7 @@ export interface RecurringConfig {
   templateId?: ExpenseId;
 }
 
-export const DEFAULT_CATEGORIES = ['Food', 'Transport', 'Housing', 'Entertainment', 'Other'];
+export const DEFAULT_CATEGORIES: readonly string[] = _DEFAULT_CATEGORIES;
 
 export interface StorageSchema {
   version: number;

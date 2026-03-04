@@ -138,7 +138,7 @@ describe('ExpenseForm', () => {
 
       expect(mockOnSubmit).toHaveBeenCalledTimes(1);
 
-      const submitted = mockOnSubmit.mock.calls[0][0];
+      const submitted = mockOnSubmit.mock.calls[0]![0];
       expect(submitted.id).toBe('test-uuid-1234');
       expect(submitted.amount).toBe(42.5);
       expect(submitted.description).toBe('Groceries');
@@ -217,7 +217,7 @@ describe('ExpenseForm', () => {
 
       expect(mockOnSubmit).toHaveBeenCalledTimes(1);
 
-      const submitted = mockOnSubmit.mock.calls[0][0];
+      const submitted = mockOnSubmit.mock.calls[0]![0];
       expect(submitted.id).toBe('existing-id-999');
       expect(submitted.createdAt).toBe('2026-02-15T09:00:00.000Z');
       expect(submitted.description).toBe('Updated gym membership');

@@ -1,14 +1,14 @@
 import { useParams, useNavigate } from 'react-router';
 import type { Expense } from '../features/expenses/types/expense';
-import { getExpenses, saveExpenses, getCategories } from '../shared/services/LocalStorageService';
-import ExpenseForm from '../features/expenses/components/ExpenseForm';
+import { useExpenses, ExpenseForm } from '../features/expenses';
+import { storageService } from '../shared/services/LocalStorageService';
 
 export default function EditExpense() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
-  const expenses = getExpenses();
+  const { expenses, editExpense } = useExpenses();
   const expense = expenses.find((e) => e.id === id);
-  const categories = getCategories();
+  const categories = storageService.getCategories();
 
   if (!expense) {
     return (
@@ -19,12 +19,7 @@ export default function EditExpense() {
   }
 
   function handleSubmit(updated: Expense) {
-    const all = getExpenses();
-    const idx = all.findIndex((e) => e.id === updated.id);
-    if (idx !== -1) {
-      all[idx] = updated;
-    }
-    saveExpenses(all);
+    editExpense(updated);
     navigate('/');
   }
 

@@ -5,7 +5,7 @@ interface MonthlySummaryProps {
 }
 
 function formatMonth(yearMonth: string): string {
-  const [year, month] = yearMonth.split('-');
+  const [year = '0', month = '1'] = yearMonth.split('-');
   const date = new Date(parseInt(year), parseInt(month) - 1);
   return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
 }

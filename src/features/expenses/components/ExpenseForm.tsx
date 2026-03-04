@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import type { Expense } from '../types/expense';
-
-const CATEGORIES = ['Food', 'Transport', 'Housing', 'Entertainment', 'Other'];
+import { DEFAULT_CATEGORIES } from '../../../shared/constants';
 
 interface ExpenseFormProps {
   onSubmit: (expense: Expense) => void;
@@ -19,11 +18,11 @@ function todayISO(): string {
 
 export default function ExpenseForm({ onSubmit, initialExpense, categories }: ExpenseFormProps) {
   const isEditing = !!initialExpense;
-  const categoryList = categories ?? CATEGORIES;
+  const categoryList = categories ?? [...DEFAULT_CATEGORIES];
 
   const [amount, setAmount] = useState(initialExpense ? String(initialExpense.amount) : '');
   const [description, setDescription] = useState(initialExpense?.description ?? '');
-  const [category, setCategory] = useState(initialExpense?.category ?? categoryList[0]);
+  const [category, setCategory] = useState(initialExpense?.category ?? categoryList[0] ?? '');
   const [date, setDate] = useState(initialExpense?.date ?? todayISO());
   const [error, setError] = useState('');
 
@@ -58,7 +57,7 @@ export default function ExpenseForm({ onSubmit, initialExpense, categories }: Ex
     if (!isEditing) {
       setAmount('');
       setDescription('');
-      setCategory(categoryList[0]);
+      setCategory(categoryList[0] ?? '');
       setDate(todayISO());
       setError('');
     }
