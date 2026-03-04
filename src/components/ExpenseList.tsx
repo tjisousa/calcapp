@@ -1,6 +1,11 @@
+import { useState } from 'react';
 import { Link } from 'react-router';
 import type { Expense } from '../types/expense';
 import ExpenseItem from './ExpenseItem';
+import SearchBar from './SearchBar';
+
+type SortField = 'date' | 'amount' | 'category';
+type SortDirection = 'asc' | 'desc';
 
 interface ExpenseListProps {
   expenses: Expense[];
@@ -8,6 +13,10 @@ interface ExpenseListProps {
 }
 
 export default function ExpenseList({ expenses, onDelete }: ExpenseListProps) {
+  const [sortField, setSortField] = useState<SortField>('date');
+  const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
+  const [searchQuery, setSearchQuery] = useState('');
+
   if (expenses.length === 0) {
     return (
       <div className="expense-list-empty">
@@ -19,20 +28,76 @@ export default function ExpenseList({ expenses, onDelete }: ExpenseListProps) {
     );
   }
 
-  const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+  // Filter
+  const filtered = searchQuery
+    ? expenses.filter((e) =>
+        e.description.toLowerCase().includes(searchQuery.toLowerCase()),
+      )
+    : expenses;
+
+  // Sort
+  const sorted = [...filtered].sort((a, b) => {
+    let cmp = 0;
+    if (sortField === 'date') cmp = a.date.localeCompare(b.date);
+    else if (sortField === 'amount') cmp = a.amount - b.amount;
+    else if (sortField === 'category') cmp = a.category.localeCompare(b.category);
+    return sortDirection === 'asc' ? cmp : -cmp;
+  });
+
+  const total = filtered.reduce((sum, e) => sum + e.amount, 0);
+
+  function handleSort(field: SortField) {
+    if (field === sortField) {
+      setSortDirection((d) => (d === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setSortField(field);
+      setSortDirection('asc');
+    }
+  }
 
   return (
     <div className="expense-list">
-      <h2>Total: €{total.toFixed(2)}</h2>
-      <ul>
-        {expenses.map((expense) => (
-          <ExpenseItem
-            key={expense.id}
-            expense={expense}
-            onDelete={onDelete}
-          />
-        ))}
-      </ul>
+      <SearchBar onSearch={setSearchQuery} />
+      <h2>Total: &euro;{total.toFixed(2)}</h2>
+
+      <div className="sort-controls">
+        <span>Sort by: </span>
+        <button
+          type="button"
+          onClick={() => handleSort('date')}
+          aria-pressed={sortField === 'date'}
+        >
+          Date {sortField === 'date' && (sortDirection === 'asc' ? '\u2191' : '\u2193')}
+        </button>
+        <button
+          type="button"
+          onClick={() => handleSort('amount')}
+          aria-pressed={sortField === 'amount'}
+        >
+          Amount {sortField === 'amount' && (sortDirection === 'asc' ? '\u2191' : '\u2193')}
+        </button>
+        <button
+          type="button"
+          onClick={() => handleSort('category')}
+          aria-pressed={sortField === 'category'}
+        >
+          Category {sortField === 'category' && (sortDirection === 'asc' ? '\u2191' : '\u2193')}
+        </button>
+      </div>
+
+      {sorted.length === 0 ? (
+        <p>No expenses match your search.</p>
+      ) : (
+        <ul>
+          {sorted.map((expense) => (
+            <ExpenseItem
+              key={expense.id}
+              expense={expense}
+              onDelete={onDelete}
+            />
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

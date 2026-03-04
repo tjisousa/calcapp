@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import type { Expense } from '../types/expense';
 
 interface ExpenseItemProps {
@@ -20,6 +21,7 @@ export default function ExpenseItem({ expense, onDelete }: ExpenseItemProps) {
       <span className="expense-description">{expense.description}</span>
       <span className="expense-category">{expense.category}</span>
       <span className="expense-date">{expense.date}</span>
+      <Link to={`/edit/${expense.id}`}>Edit</Link>
       <button type="button" onClick={handleDelete}>
         Delete
       </button>

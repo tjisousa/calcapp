@@ -180,4 +180,78 @@ describe('ExpenseForm', () => {
       expect(dateInput.value).toBe(todayISO());
     });
   });
+
+  describe('edit mode', () => {
+    const existingExpense: Expense = {
+      id: 'existing-id-999',
+      amount: 75.25,
+      description: 'Monthly gym',
+      category: 'Entertainment',
+      date: '2026-02-15',
+      createdAt: '2026-02-15T09:00:00.000Z',
+    };
+
+    it('pre-fills form with initialExpense data', () => {
+      render(
+        <ExpenseForm onSubmit={mockOnSubmit} initialExpense={existingExpense} />,
+      );
+
+      expect(screen.getByLabelText(/amount/i)).toHaveValue(75.25);
+      expect(screen.getByLabelText(/description/i)).toHaveValue('Monthly gym');
+      expect(screen.getByLabelText(/category/i)).toHaveValue('Entertainment');
+      expect(screen.getByLabelText(/date/i)).toHaveValue('2026-02-15');
+    });
+
+    it('submits with same id and createdAt when editing', () => {
+      render(
+        <ExpenseForm onSubmit={mockOnSubmit} initialExpense={existingExpense} />,
+      );
+
+      // Change description to trigger a real edit
+      fireEvent.change(screen.getByLabelText(/description/i), {
+        target: { value: 'Updated gym membership' },
+      });
+
+      const submitBtn = screen.getByRole('button', { name: /save changes/i });
+      fireEvent.click(submitBtn);
+
+      expect(mockOnSubmit).toHaveBeenCalledTimes(1);
+
+      const submitted = mockOnSubmit.mock.calls[0][0];
+      expect(submitted.id).toBe('existing-id-999');
+      expect(submitted.createdAt).toBe('2026-02-15T09:00:00.000Z');
+      expect(submitted.description).toBe('Updated gym membership');
+      expect(submitted.amount).toBe(75.25);
+    });
+
+    it('shows "Save Changes" button text when editing', () => {
+      render(
+        <ExpenseForm onSubmit={mockOnSubmit} initialExpense={existingExpense} />,
+      );
+
+      expect(
+        screen.getByRole('button', { name: /save changes/i }),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByRole('button', { name: /add expense/i }),
+      ).not.toBeInTheDocument();
+    });
+
+    it('uses custom categories when provided', () => {
+      const customCategories = ['Gym', 'Books', 'Misc'];
+      render(
+        <ExpenseForm
+          onSubmit={mockOnSubmit}
+          initialExpense={{ ...existingExpense, category: 'Gym' }}
+          categories={customCategories}
+        />,
+      );
+
+      const select = screen.getByLabelText(/category/i);
+      const options = Array.from(select.querySelectorAll('option'));
+      const values = options.map((o) => o.textContent);
+
+      expect(values).toEqual(['Gym', 'Books', 'Misc']);
+    });
+  });
 });

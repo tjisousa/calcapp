@@ -8,6 +8,7 @@ export default function Layout() {
         <div className="nav-links">
           <Link to="/">Dashboard</Link>
           <Link to="/add">Add Expense</Link>
+          <Link to="/categories">Categories</Link>
         </div>
       </nav>
       <main className="main">

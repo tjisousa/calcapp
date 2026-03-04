@@ -5,6 +5,8 @@ const CATEGORIES = ['Food', 'Transport', 'Housing', 'Entertainment', 'Other'];
 
 interface ExpenseFormProps {
   onSubmit: (expense: Expense) => void;
+  initialExpense?: Expense;
+  categories?: string[];
 }
 
 function todayISO(): string {
@@ -15,11 +17,14 @@ function todayISO(): string {
   return `${yyyy}-${mm}-${dd}`;
 }
 
-export default function ExpenseForm({ onSubmit }: ExpenseFormProps) {
-  const [amount, setAmount] = useState('');
-  const [description, setDescription] = useState('');
-  const [category, setCategory] = useState(CATEGORIES[0]);
-  const [date, setDate] = useState(todayISO());
+export default function ExpenseForm({ onSubmit, initialExpense, categories }: ExpenseFormProps) {
+  const isEditing = !!initialExpense;
+  const categoryList = categories ?? CATEGORIES;
+
+  const [amount, setAmount] = useState(initialExpense ? String(initialExpense.amount) : '');
+  const [description, setDescription] = useState(initialExpense?.description ?? '');
+  const [category, setCategory] = useState(initialExpense?.category ?? categoryList[0]);
+  const [date, setDate] = useState(initialExpense?.date ?? todayISO());
   const [error, setError] = useState('');
 
   function handleSubmit(e: React.FormEvent) {
@@ -39,27 +44,29 @@ export default function ExpenseForm({ onSubmit }: ExpenseFormProps) {
     }
 
     const expense: Expense = {
-      id: crypto.randomUUID(),
+      id: isEditing ? initialExpense.id : crypto.randomUUID(),
       amount: parsedAmount,
       description: description.trim(),
       category,
       date,
-      createdAt: new Date().toISOString(),
+      createdAt: isEditing ? initialExpense.createdAt : new Date().toISOString(),
     };
 
     onSubmit(expense);
 
-    // Clear form
-    setAmount('');
-    setDescription('');
-    setCategory(CATEGORIES[0]);
-    setDate(todayISO());
-    setError('');
+    // Only clear form for new expenses; parent handles navigation for edits
+    if (!isEditing) {
+      setAmount('');
+      setDescription('');
+      setCategory(categoryList[0]);
+      setDate(todayISO());
+      setError('');
+    }
   }
 
   return (
     <form onSubmit={handleSubmit} noValidate>
-      {error && <p role="alert">{error}</p>}
+      {error && <p id="form-error" role="alert">{error}</p>}
 
       <div>
         <label htmlFor="expense-amount">Amount</label>
@@ -70,6 +77,7 @@ export default function ExpenseForm({ onSubmit }: ExpenseFormProps) {
           step="0.01"
           value={amount}
           onChange={(e) => setAmount(e.target.value)}
+          aria-describedby={error ? 'form-error' : undefined}
         />
       </div>
 
@@ -91,7 +99,7 @@ export default function ExpenseForm({ onSubmit }: ExpenseFormProps) {
           value={category}
           onChange={(e) => setCategory(e.target.value)}
         >
-          {CATEGORIES.map((cat) => (
+          {categoryList.map((cat) => (
             <option key={cat} value={cat}>
               {cat}
             </option>
@@ -109,7 +117,7 @@ export default function ExpenseForm({ onSubmit }: ExpenseFormProps) {
         />
       </div>
 
-      <button type="submit">Add Expense</button>
+      <button type="submit">{isEditing ? 'Save Changes' : 'Add Expense'}</button>
     </form>
   );
 }

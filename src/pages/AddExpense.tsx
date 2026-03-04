@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router';
 import type { Expense } from '../types/expense';
-import { getExpenses, saveExpenses } from '../utils/storage';
+import { getExpenses, saveExpenses, getCategories } from '../utils/storage';
 import ExpenseForm from '../components/ExpenseForm';
 
 export default function AddExpense() {
@@ -15,7 +15,7 @@ export default function AddExpense() {
   return (
     <div>
       <h2>Add Expense</h2>
-      <ExpenseForm onSubmit={handleSubmit} />
+      <ExpenseForm onSubmit={handleSubmit} categories={getCategories()} />
     </div>
   );
 }

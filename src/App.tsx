@@ -2,6 +2,8 @@ import { createBrowserRouter, RouterProvider } from 'react-router';
 import Layout from './components/Layout';
 import Dashboard from './pages/Dashboard';
 import AddExpense from './pages/AddExpense';
+import EditExpense from './pages/EditExpense';
+import Categories from './pages/Categories';
 
 const router = createBrowserRouter([
   {
@@ -10,6 +12,8 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Dashboard /> },
       { path: 'add', element: <AddExpense /> },
+      { path: 'edit/:id', element: <EditExpense /> },
+      { path: 'categories', element: <Categories /> },
     ],
   },
 ]);

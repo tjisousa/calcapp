@@ -6,7 +6,7 @@ Expense Tracker training material for the VibeEngineering course. Students learn
 
 ## Scope
 
-CRUD expenses with localStorage persistence. No backend, no authentication.
+CRUD expenses with localStorage persistence, custom categories, sorting, search, and monthly summaries. No backend, no authentication.
 
 ## Tech Stack
 
@@ -22,14 +22,26 @@ See `src/types/expense.ts` for the canonical `Expense` interface.
 
 Key fields: id, amount (EUR), description, category, date, createdAt.
 
-Categories: Food, Transport, Housing, Entertainment, Other.
+Categories are customizable (default: Food, Transport, Housing, Entertainment, Other). Stored in localStorage alongside expenses (schema v2).
 
 ## Routes
 
 | Path | Page | Description |
 |------|------|-------------|
-| `/` | Dashboard | List all expenses with total and delete |
+| `/` | Dashboard | List expenses with total, sorting, search, monthly summary |
 | `/add` | AddExpense | Form to add a new expense |
+| `/edit/:id` | EditExpense | Form to edit an existing expense |
+| `/categories` | Categories | Manage custom categories (add/delete) |
+
+## Features (v2)
+
+- **FR-001:** Edit existing expenses (pre-filled form)
+- **FR-002:** Category management (add/remove, reassign to "Other" on delete)
+- **FR-003:** Sort expenses by date, amount, or category (asc/desc)
+- **FR-004:** Search/filter expenses by description
+- **FR-005:** Monthly summary with collapsible sections
+
+See `docs/requirements/` for full requirements documentation.
 
 ## How to Run
 
@@ -42,4 +54,4 @@ npm run build    # Production build
 
 ## Storage
 
-Data is stored in `localStorage` under key `calcapp-data` as JSON with schema versioning. See `src/utils/storage.ts`.
+Data is stored in `localStorage` under key `calcapp-data` as JSON with schema versioning (currently v2). Includes automatic migration from v1. See `src/utils/storage.ts`.

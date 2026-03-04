@@ -371,22 +371,22 @@ For each FR:
 
 ## Acceptance Criteria
 
-- [ ] `docs/requirements/` contains FR, NFR, acceptance criteria, and V&V docs
-- [ ] Each FR has a unique ID and maps to acceptance tests (traceability matrix)
-- [ ] Edit expense works (pre-fills form, saves changes, persists)
-- [ ] Custom categories can be added and removed
-- [ ] Deleting a category reassigns its expenses to "Other"
-- [ ] "Other" category cannot be deleted
-- [ ] Expenses can be sorted by date, amount, category (asc/desc)
-- [ ] Search filters expenses by description (case-insensitive)
-- [ ] Search and sort compose together correctly
-- [ ] Monthly summary shows correct totals per month
-- [ ] Monthly sections are collapsible
-- [ ] All form inputs have proper `<label>` and ARIA attributes
-- [ ] App is navigable by keyboard (Tab, Enter, Escape)
-- [ ] Responsive layout works on mobile (320px) and desktop (1920px)
-- [ ] Schema migration from v1 → v2 works (adds default categories)
-- [ ] All tests pass (both new and existing)
+- [x] `docs/requirements/` contains FR, NFR, acceptance criteria, and V&V docs
+- [x] Each FR has a unique ID and maps to acceptance tests (traceability matrix)
+- [x] Edit expense works (pre-fills form, saves changes, persists)
+- [x] Custom categories can be added and removed
+- [x] Deleting a category reassigns its expenses to "Other"
+- [x] "Other" category cannot be deleted
+- [x] Expenses can be sorted by date, amount, category (asc/desc)
+- [x] Search filters expenses by description (case-insensitive)
+- [x] Search and sort compose together correctly
+- [x] Monthly summary shows correct totals per month
+- [x] Monthly sections are collapsible
+- [x] All form inputs have proper `<label>` and ARIA attributes
+- [x] App is navigable by keyboard (Tab, Enter, Escape)
+- [x] Responsive layout works on mobile (320px) and desktop (1920px)
+- [x] Schema migration from v1 → v2 works (adds default categories)
+- [x] All tests pass (both new and existing)
 
 ## Verification
 

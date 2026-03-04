@@ -1,4 +1,4 @@
-import { getExpenses, saveExpenses, getSchemaVersion } from '../../src/utils/storage';
+import { getExpenses, saveExpenses, getSchemaVersion, getCategories, saveCategories } from '../../src/utils/storage';
 import type { Expense } from '../../src/types/expense';
 
 describe('StorageService', () => {
@@ -35,7 +35,7 @@ describe('StorageService', () => {
 
       localStorage.setItem(
         'calcapp-data',
-        JSON.stringify({ version: 1, expenses }),
+        JSON.stringify({ version: 2, expenses, categories: ['Food', 'Transport', 'Housing', 'Entertainment', 'Other'] }),
       );
 
       const result = getExpenses();
@@ -79,7 +79,7 @@ describe('StorageService', () => {
       expect(raw).not.toBeNull();
 
       const parsed = JSON.parse(raw!);
-      expect(parsed.version).toBe(1);
+      expect(parsed.version).toBe(2);
       expect(parsed.expenses).toEqual(expenses);
     });
   });
@@ -87,7 +87,40 @@ describe('StorageService', () => {
   describe('getSchemaVersion()', () => {
     it('returns current schema version', () => {
       const version = getSchemaVersion();
-      expect(version).toBe(1);
+      expect(version).toBe(2);
+    });
+  });
+
+  describe('getCategories()', () => {
+    it('returns default categories when localStorage is empty', () => {
+      expect(getCategories()).toEqual(['Food', 'Transport', 'Housing', 'Entertainment', 'Other']);
+    });
+
+    it('returns stored categories', () => {
+      localStorage.setItem('calcapp-data', JSON.stringify({
+        version: 2,
+        expenses: [],
+        categories: ['Food', 'Drinks', 'Other']
+      }));
+      expect(getCategories()).toEqual(['Food', 'Drinks', 'Other']);
+    });
+  });
+
+  describe('saveCategories()', () => {
+    it('persists categories to localStorage', () => {
+      saveCategories(['A', 'B']);
+      const raw = JSON.parse(localStorage.getItem('calcapp-data')!);
+      expect(raw.categories).toEqual(['A', 'B']);
+    });
+  });
+
+  describe('schema migration', () => {
+    it('migrates v1 data by adding default categories', () => {
+      const expenses = [{ id: '1', amount: 10, description: 'Test', category: 'Food', date: '2026-01-01', createdAt: '2026-01-01T00:00:00Z' }];
+      localStorage.setItem('calcapp-data', JSON.stringify({ version: 1, expenses }));
+
+      expect(getExpenses()).toEqual(expenses);
+      expect(getCategories()).toEqual(['Food', 'Transport', 'Housing', 'Entertainment', 'Other']);
     });
   });
 });

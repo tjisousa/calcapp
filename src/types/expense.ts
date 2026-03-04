@@ -21,7 +21,10 @@ export interface RecurringConfig {
   templateId?: ExpenseId;
 }
 
+export const DEFAULT_CATEGORIES = ['Food', 'Transport', 'Housing', 'Entertainment', 'Other'];
+
 export interface StorageSchema {
   version: number;
   expenses: Expense[];
+  categories: string[];
 }
