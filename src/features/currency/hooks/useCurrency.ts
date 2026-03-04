@@ -1,4 +1,7 @@
-import { useCurrencyState, useCurrencyActions } from '../context/CurrencyContext';
+import {
+  useCurrencyState,
+  useCurrencyActions,
+} from "../context/CurrencyContext";
 
 export function useCurrency() {
   const state = useCurrencyState();

@@ -1,7 +1,7 @@
-import { useParams, useNavigate } from 'react-router';
-import type { Expense } from '../features/expenses/types/expense';
-import { useExpenses, ExpenseForm } from '../features/expenses';
-import { storageService } from '../shared/services/LocalStorageService';
+import { useParams, useNavigate } from "react-router";
+import type { Expense } from "../features/expenses/types/expense";
+import { useExpenses, ExpenseForm } from "../features/expenses";
+import { storageService } from "../shared/services/LocalStorageService";
 
 export default function EditExpense() {
   const { id } = useParams<{ id: string }>();
@@ -20,13 +20,17 @@ export default function EditExpense() {
 
   function handleSubmit(updated: Expense) {
     editExpense(updated);
-    navigate('/');
+    navigate("/");
   }
 
   return (
     <div>
       <h2>Edit Expense</h2>
-      <ExpenseForm onSubmit={handleSubmit} initialExpense={expense} categories={categories} />
+      <ExpenseForm
+        onSubmit={handleSubmit}
+        initialExpense={expense}
+        categories={categories}
+      />
     </div>
   );
 }

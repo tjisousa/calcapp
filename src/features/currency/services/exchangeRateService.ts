@@ -1,7 +1,7 @@
-import type { CurrencyCode } from '../../expenses/types/expense';
+import type { CurrencyCode } from "../../expenses/types/expense";
 
-const API_URL = 'https://api.frankfurter.dev/v1/latest';
-const CACHE_KEY = 'calcapp-exchange-rates';
+const API_URL = "https://api.frankfurter.dev/v1/latest";
+const CACHE_KEY = "calcapp-exchange-rates";
 const CACHE_TTL = 60 * 60 * 1000; // 1 hour
 
 export interface ExchangeRates {
@@ -25,11 +25,17 @@ function setCache(data: ExchangeRates): void {
   localStorage.setItem(CACHE_KEY, JSON.stringify(data));
 }
 
-export async function fetchRates(base: CurrencyCode = 'EUR'): Promise<ExchangeRates> {
+export async function fetchRates(
+  base: CurrencyCode = "EUR",
+): Promise<ExchangeRates> {
   const cached = getCached();
 
   // Return cache if fresh and same base
-  if (cached && cached.base === base && Date.now() - cached.fetchedAt < CACHE_TTL) {
+  if (
+    cached &&
+    cached.base === base &&
+    Date.now() - cached.fetchedAt < CACHE_TTL
+  ) {
     return cached;
   }
 
@@ -60,6 +66,10 @@ export async function fetchRates(base: CurrencyCode = 'EUR'): Promise<ExchangeRa
   }
 }
 
-export function convertAmount(amount: number, fromRate: number, toRate: number): number {
+export function convertAmount(
+  amount: number,
+  fromRate: number,
+  toRate: number,
+): number {
   return (amount / fromRate) * toRate;
 }

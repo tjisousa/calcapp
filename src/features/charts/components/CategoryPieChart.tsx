@@ -1,8 +1,24 @@
-import { useMemo } from 'react';
-import { PieChart, Pie, Cell, Legend, Tooltip, ResponsiveContainer } from 'recharts';
-import type { Expense } from '../../expenses/types/expense';
+import { useMemo } from "react";
+import {
+  PieChart,
+  Pie,
+  Cell,
+  Legend,
+  Tooltip,
+  ResponsiveContainer,
+} from "recharts";
+import type { Expense } from "../../expenses/types/expense";
 
-const COLORS = ['#C0533E', '#4A7C59', '#C68B2C', '#5B7FA5', '#8B6E99', '#D4856A', '#5E9B8A', '#B08D4E'];
+const COLORS = [
+  "#C0533E",
+  "#4A7C59",
+  "#C68B2C",
+  "#5B7FA5",
+  "#8B6E99",
+  "#D4856A",
+  "#5E9B8A",
+  "#B08D4E",
+];
 
 interface CategoryPieChartProps {
   expenses: Expense[];
@@ -16,7 +32,10 @@ export default function CategoryPieChart({ expenses }: CategoryPieChartProps) {
           acc[exp.category] = (acc[exp.category] || 0) + exp.amount;
           return acc;
         }, {}),
-      ).map(([name, value]) => ({ name, value: Math.round(value * 100) / 100 })),
+      ).map(([name, value]) => ({
+        name,
+        value: Math.round(value * 100) / 100,
+      })),
     [expenses],
   );
 
@@ -29,7 +48,15 @@ export default function CategoryPieChart({ expenses }: CategoryPieChartProps) {
       <h3>Spending by Category</h3>
       <ResponsiveContainer width="100%" height={300}>
         <PieChart>
-          <Pie data={chartData} dataKey="value" nameKey="name" cx="50%" cy="50%" outerRadius={100} label>
+          <Pie
+            data={chartData}
+            dataKey="value"
+            nameKey="name"
+            cx="50%"
+            cy="50%"
+            outerRadius={100}
+            label
+          >
             {chartData.map((_, index) => (
               <Cell key={index} fill={COLORS[index % COLORS.length]} />
             ))}

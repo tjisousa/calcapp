@@ -1,4 +1,4 @@
-import { BudgetSettings } from '../features/budget';
+import { BudgetSettings } from "../features/budget";
 
 export default function BudgetPage() {
   return (

@@ -1,7 +1,10 @@
-import { DEFAULT_CATEGORIES as _DEFAULT_CATEGORIES, BASE_CURRENCY as _BASE_CURRENCY } from '../../../shared/constants';
+import {
+  DEFAULT_CATEGORIES as _DEFAULT_CATEGORIES,
+  BASE_CURRENCY as _BASE_CURRENCY,
+} from "../../../shared/constants";
 
 export type ExpenseId = string;
-export type CurrencyCode = 'EUR' | 'USD' | 'GBP' | 'CHF';
+export type CurrencyCode = "EUR" | "USD" | "GBP" | "CHF";
 export const BASE_CURRENCY: CurrencyCode = _BASE_CURRENCY;
 
 export interface Expense {
@@ -17,7 +20,7 @@ export interface Expense {
 }
 
 export interface RecurringConfig {
-  frequency: 'weekly' | 'monthly' | 'yearly';
+  frequency: "weekly" | "monthly" | "yearly";
   startDate: string;
   endDate?: string;
   isGenerated: boolean;
@@ -37,6 +40,6 @@ export interface StorageSchema {
   expenses: Expense[];
   categories: string[];
   budgets: BudgetLimit[];
-  theme: 'light' | 'dark';
+  theme: "light" | "dark";
   baseCurrency: CurrencyCode;
 }

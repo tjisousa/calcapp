@@ -1,4 +1,8 @@
-import type { Expense, BudgetLimit, CurrencyCode } from '../../features/expenses/types/expense';
+import type {
+  Expense,
+  BudgetLimit,
+  CurrencyCode,
+} from "../../features/expenses/types/expense";
 
 export interface StorageService {
   getExpenses(): Expense[];
@@ -7,8 +11,8 @@ export interface StorageService {
   saveCategories(categories: string[]): void;
   getBudgets(): BudgetLimit[];
   saveBudgets(budgets: BudgetLimit[]): void;
-  getTheme(): 'light' | 'dark';
-  saveTheme(theme: 'light' | 'dark'): void;
+  getTheme(): "light" | "dark";
+  saveTheme(theme: "light" | "dark"): void;
   getBaseCurrency(): CurrencyCode;
   saveBaseCurrency(currency: CurrencyCode): void;
   getSchemaVersion(): number;

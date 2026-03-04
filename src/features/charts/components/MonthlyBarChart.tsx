@@ -1,6 +1,13 @@
-import { useMemo } from 'react';
-import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
-import type { Expense } from '../../expenses/types/expense';
+import { useMemo } from "react";
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  Tooltip,
+  ResponsiveContainer,
+} from "recharts";
+import type { Expense } from "../../expenses/types/expense";
 
 interface MonthlyBarChartProps {
   expenses: Expense[];
@@ -16,7 +23,10 @@ export default function MonthlyBarChart({ expenses }: MonthlyBarChartProps) {
           return acc;
         }, {}),
       )
-        .map(([month, total]) => ({ month, total: Math.round(total * 100) / 100 }))
+        .map(([month, total]) => ({
+          month,
+          total: Math.round(total * 100) / 100,
+        }))
         .sort((a, b) => a.month.localeCompare(b.month)),
     [expenses],
   );

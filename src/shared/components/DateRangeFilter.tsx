@@ -9,7 +9,11 @@ interface DateRangeFilterProps {
   endDate: string;
 }
 
-export default function DateRangeFilter({ onFilter, startDate, endDate }: DateRangeFilterProps) {
+export default function DateRangeFilter({
+  onFilter,
+  startDate,
+  endDate,
+}: DateRangeFilterProps) {
   return (
     <div className="date-range-filter">
       <label htmlFor="filter-start-date">From</label>
@@ -29,7 +33,7 @@ export default function DateRangeFilter({ onFilter, startDate, endDate }: DateRa
       {(startDate || endDate) && (
         <button
           type="button"
-          onClick={() => onFilter({ startDate: '', endDate: '' })}
+          onClick={() => onFilter({ startDate: "", endDate: "" })}
           className="btn"
         >
           Clear

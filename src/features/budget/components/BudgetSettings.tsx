@@ -1,10 +1,10 @@
-import { useState } from 'react';
-import { useBudget } from '../hooks/useBudget';
-import { storageService } from '../../../shared/services/LocalStorageService';
+import { useState } from "react";
+import { useBudget } from "../hooks/useBudget";
+import { storageService } from "../../../shared/services/LocalStorageService";
 
 function currentMonth(): string {
   const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
 }
 
 export default function BudgetSettings() {
@@ -61,7 +61,7 @@ function BudgetRow({
   onSave: (limit: string) => void;
   onRemove: () => void;
 }) {
-  const [limit, setLimit] = useState(currentLimit ? String(currentLimit) : '');
+  const [limit, setLimit] = useState(currentLimit ? String(currentLimit) : "");
 
   return (
     <li className="budget-row">
@@ -75,7 +75,11 @@ function BudgetRow({
         placeholder="Budget limit"
         aria-label={`Budget for ${category}`}
       />
-      <button type="button" onClick={() => onSave(limit)} className="btn btn-primary">
+      <button
+        type="button"
+        onClick={() => onSave(limit)}
+        className="btn btn-primary"
+      >
         Save
       </button>
       {currentLimit !== undefined && (

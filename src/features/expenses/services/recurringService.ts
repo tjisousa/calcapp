@@ -1,19 +1,19 @@
-import type { Expense } from '../types/expense';
+import type { Expense } from "../types/expense";
 
 export function getNextOccurrence(
   date: string,
-  frequency: 'weekly' | 'monthly' | 'yearly',
+  frequency: "weekly" | "monthly" | "yearly",
 ): string {
-  const [y, m, day] = date.split('-').map(Number) as [number, number, number];
+  const [y, m, day] = date.split("-").map(Number) as [number, number, number];
   const d = new Date(Date.UTC(y, m - 1, day));
   switch (frequency) {
-    case 'weekly':
+    case "weekly":
       d.setUTCDate(d.getUTCDate() + 7);
       break;
-    case 'monthly':
+    case "monthly":
       d.setUTCMonth(d.getUTCMonth() + 1);
       break;
-    case 'yearly':
+    case "yearly":
       d.setUTCFullYear(d.getUTCFullYear() + 1);
       break;
   }

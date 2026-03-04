@@ -4,9 +4,18 @@ interface BudgetProgressBarProps {
   currency?: string;
 }
 
-export default function BudgetProgressBar({ spent, limit, currency = 'EUR' }: BudgetProgressBarProps) {
+export default function BudgetProgressBar({
+  spent,
+  limit,
+  currency = "EUR",
+}: BudgetProgressBarProps) {
   const percentage = limit > 0 ? Math.round((spent / limit) * 100) : 0;
-  const color = percentage >= 100 ? 'var(--danger)' : percentage >= 80 ? 'var(--warning)' : 'var(--success)';
+  const color =
+    percentage >= 100
+      ? "var(--danger)"
+      : percentage >= 80
+        ? "var(--warning)"
+        : "var(--success)";
 
   return (
     <div className="budget-progress">

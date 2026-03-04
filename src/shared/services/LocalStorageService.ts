@@ -1,6 +1,11 @@
-import type { Expense, BudgetLimit, CurrencyCode, StorageSchema } from '../../features/expenses/types/expense';
-import type { StorageService } from './StorageService';
-import { STORAGE_KEY, SCHEMA_VERSION, DEFAULT_CATEGORIES } from '../constants';
+import type {
+  Expense,
+  BudgetLimit,
+  CurrencyCode,
+  StorageSchema,
+} from "../../features/expenses/types/expense";
+import type { StorageService } from "./StorageService";
+import { STORAGE_KEY, SCHEMA_VERSION, DEFAULT_CATEGORIES } from "../constants";
 
 function defaultSchema(): StorageSchema {
   return {
@@ -8,8 +13,8 @@ function defaultSchema(): StorageSchema {
     expenses: [],
     categories: [...DEFAULT_CATEGORIES],
     budgets: [],
-    theme: 'light',
-    baseCurrency: 'EUR',
+    theme: "light",
+    baseCurrency: "EUR",
   };
 }
 
@@ -26,8 +31,8 @@ function readStorage(): StorageSchema {
       expenses: data.expenses || [],
       categories: data.categories || [...DEFAULT_CATEGORIES],
       budgets: data.budgets || [],
-      theme: data.theme || 'light',
-      baseCurrency: data.baseCurrency || 'EUR',
+      theme: data.theme || "light",
+      baseCurrency: data.baseCurrency || "EUR",
     };
   } catch {
     return defaultSchema();
@@ -69,11 +74,11 @@ export class LocalStorageService implements StorageService {
     writeStorage(data);
   }
 
-  getTheme(): 'light' | 'dark' {
+  getTheme(): "light" | "dark" {
     return readStorage().theme;
   }
 
-  saveTheme(theme: 'light' | 'dark'): void {
+  saveTheme(theme: "light" | "dark"): void {
     const data = readStorage();
     data.theme = theme;
     writeStorage(data);
@@ -99,7 +104,9 @@ export const storageService = new LocalStorageService();
 
 // Named function exports for backward compatibility
 export const getExpenses = () => storageService.getExpenses();
-export const saveExpenses = (expenses: Expense[]) => storageService.saveExpenses(expenses);
+export const saveExpenses = (expenses: Expense[]) =>
+  storageService.saveExpenses(expenses);
 export const getCategories = () => storageService.getCategories();
-export const saveCategories = (categories: string[]) => storageService.saveCategories(categories);
+export const saveCategories = (categories: string[]) =>
+  storageService.saveCategories(categories);
 export const getSchemaVersion = () => storageService.getSchemaVersion();

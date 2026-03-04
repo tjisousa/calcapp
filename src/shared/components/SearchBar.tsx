@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useState } from "react";
 
 interface SearchBarProps {
   onSearch: (query: string) => void;
 }
 
 export default function SearchBar({ onSearch }: SearchBarProps) {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState("");
 
   function handleChange(value: string) {
     setQuery(value);
@@ -13,8 +13,8 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
   }
 
   function handleClear() {
-    setQuery('');
-    onSearch('');
+    setQuery("");
+    onSearch("");
   }
 
   return (
@@ -28,7 +28,9 @@ export default function SearchBar({ onSearch }: SearchBarProps) {
         onChange={(e) => handleChange(e.target.value)}
       />
       {query && (
-        <button type="button" onClick={handleClear}>Clear</button>
+        <button type="button" onClick={handleClear}>
+          Clear
+        </button>
       )}
     </div>
   );

@@ -1,13 +1,13 @@
-import type { Expense } from '../types/expense';
+import type { Expense } from "../types/expense";
 
 interface MonthlySummaryProps {
   expenses: Expense[];
 }
 
 function formatMonth(yearMonth: string): string {
-  const [year = '0', month = '1'] = yearMonth.split('-');
+  const [year = "0", month = "1"] = yearMonth.split("-");
   const date = new Date(parseInt(year), parseInt(month) - 1);
-  return date.toLocaleDateString('en-US', { year: 'numeric', month: 'long' });
+  return date.toLocaleDateString("en-US", { year: "numeric", month: "long" });
 }
 
 export default function MonthlySummary({ expenses }: MonthlySummaryProps) {
@@ -35,10 +35,11 @@ export default function MonthlySummary({ expenses }: MonthlySummaryProps) {
         return (
           <details key={month} open={index === 0} role="group">
             <summary>
-              {formatMonth(month)} ({monthExpenses.length} expense{monthExpenses.length !== 1 ? 's' : ''}) — €{total.toFixed(2)}
+              {formatMonth(month)} ({monthExpenses.length} expense
+              {monthExpenses.length !== 1 ? "s" : ""}) — €{total.toFixed(2)}
             </summary>
             <ul>
-              {monthExpenses.map(e => (
+              {monthExpenses.map((e) => (
                 <li key={e.id}>
                   {e.description}: €{e.amount.toFixed(2)} ({e.category})
                 </li>
