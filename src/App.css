@@ -319,6 +319,82 @@ body {
   margin-bottom: 0.25rem;
 }
 
+/* Budget */
+.budget-alerts {
+  margin-bottom: 1rem;
+}
+
+.budget-alert {
+  padding: 0.75rem;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.budget-alert-warning {
+  background: color-mix(in srgb, var(--warning) 15%, transparent);
+  border: 1px solid var(--warning);
+}
+
+.budget-alert-danger {
+  background: color-mix(in srgb, var(--danger) 15%, transparent);
+  border: 1px solid var(--danger);
+}
+
+.budget-progress {
+  position: relative;
+  height: 1.5rem;
+  background: var(--bg-secondary);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 0.25rem;
+}
+
+.budget-progress-bar {
+  height: 100%;
+  transition: width 0.3s;
+}
+
+.budget-progress-text {
+  position: absolute;
+  top: 50%;
+  left: 0.5rem;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.budget-settings {
+  max-width: 500px;
+}
+
+.budget-list {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+.budget-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.budget-row span {
+  min-width: 100px;
+  font-weight: 500;
+}
+
+.budget-row input {
+  width: 120px;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
 /* Focus styles for keyboard navigation */
 *:focus-visible {
   outline: 2px solid var(--accent);

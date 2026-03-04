@@ -10,6 +10,7 @@ export default function Layout() {
         <div className="nav-links">
           <Link to="/">Dashboard</Link>
           <Link to="/add">Add Expense</Link>
+          <Link to="/budget">Budget</Link>
           <Link to="/categories">Categories</Link>
           <CurrencySelector />
           <ThemeToggle />
