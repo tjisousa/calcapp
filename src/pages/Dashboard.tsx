@@ -1,18 +1,19 @@
-import { useState, useMemo } from 'react';
-import { useExpenses, ExpenseList, MonthlySummary } from '../features/expenses';
-import { BudgetAlert, useBudgetState } from '../features/budget';
-import DateRangeFilter from '../shared/components/DateRangeFilter';
+import { useState, useMemo } from "react";
+import { useExpenses, ExpenseList, MonthlySummary } from "../features/expenses";
+import ExportButton from "../features/expenses/components/ExportButton";
+import { BudgetAlert, useBudgetState } from "../features/budget";
+import DateRangeFilter from "../shared/components/DateRangeFilter";
 
 function currentMonth(): string {
   const d = new Date();
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
 }
 
 export default function Dashboard() {
   const { expenses, deleteExpense } = useExpenses();
   const { budgets } = useBudgetState();
-  const [startDate, setStartDate] = useState('');
-  const [endDate, setEndDate] = useState('');
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
 
   const filtered = useMemo(() => {
     if (!startDate && !endDate) return expenses;
@@ -26,12 +27,20 @@ export default function Dashboard() {
   return (
     <div>
       <h2>Expenses</h2>
-      <BudgetAlert expenses={expenses} budgets={budgets} month={currentMonth()} />
+      <BudgetAlert
+        expenses={expenses}
+        budgets={budgets}
+        month={currentMonth()}
+      />
       <DateRangeFilter
         startDate={startDate}
         endDate={endDate}
-        onFilter={({ startDate: s, endDate: e }) => { setStartDate(s); setEndDate(e); }}
+        onFilter={({ startDate: s, endDate: e }) => {
+          setStartDate(s);
+          setEndDate(e);
+        }}
       />
+      <ExportButton expenses={filtered} />
       <ExpenseList expenses={filtered} onDelete={deleteExpense} />
       <MonthlySummary expenses={filtered} />
     </div>
