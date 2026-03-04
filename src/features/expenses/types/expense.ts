@@ -10,7 +10,8 @@ export interface Expense {
   description: string;
   category: string;
   date: string;
-  currency?: CurrencyCode;
+  currency: CurrencyCode;
+  exchangeRate?: number;
   recurring?: RecurringConfig;
   createdAt: string;
 }
@@ -23,10 +24,19 @@ export interface RecurringConfig {
   templateId?: ExpenseId;
 }
 
+export interface BudgetLimit {
+  category: string;
+  month: string;
+  limit: number;
+}
+
 export const DEFAULT_CATEGORIES: readonly string[] = _DEFAULT_CATEGORIES;
 
 export interface StorageSchema {
   version: number;
   expenses: Expense[];
   categories: string[];
+  budgets: BudgetLimit[];
+  theme: 'light' | 'dark';
+  baseCurrency: CurrencyCode;
 }

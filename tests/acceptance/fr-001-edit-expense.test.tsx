@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router';
 import ExpenseItem from '../../src/features/expenses/components/ExpenseItem';
 import { ExpenseProvider } from '../../src/features/expenses';
+import { CurrencyProvider } from '../../src/features/currency';
 import EditExpense from '../../src/pages/EditExpense';
 import type { Expense } from '../../src/features/expenses/types/expense';
 
@@ -13,6 +14,7 @@ const testExpense: Expense = {
   description: 'Lunch at cafe',
   category: 'Food',
   date: '2026-03-01',
+  currency: 'EUR',
   createdAt: '2026-03-01T12:00:00.000Z',
 };
 
@@ -48,11 +50,13 @@ describe('FR-001: Edit Expense', () => {
 
       render(
         <MemoryRouter initialEntries={['/edit/unknown-id']}>
-          <ExpenseProvider>
-            <Routes>
-              <Route path="edit/:id" element={<EditExpense />} />
-            </Routes>
-          </ExpenseProvider>
+          <CurrencyProvider>
+            <ExpenseProvider>
+              <Routes>
+                <Route path="edit/:id" element={<EditExpense />} />
+              </Routes>
+            </ExpenseProvider>
+          </CurrencyProvider>
         </MemoryRouter>,
       );
 
@@ -64,11 +68,13 @@ describe('FR-001: Edit Expense', () => {
 
       render(
         <MemoryRouter initialEntries={['/edit/1']}>
-          <ExpenseProvider>
-            <Routes>
-              <Route path="edit/:id" element={<EditExpense />} />
-            </Routes>
-          </ExpenseProvider>
+          <CurrencyProvider>
+            <ExpenseProvider>
+              <Routes>
+                <Route path="edit/:id" element={<EditExpense />} />
+              </Routes>
+            </ExpenseProvider>
+          </CurrencyProvider>
         </MemoryRouter>,
       );
 
@@ -83,11 +89,13 @@ describe('FR-001: Edit Expense', () => {
 
       render(
         <MemoryRouter initialEntries={['/edit/1']}>
-          <ExpenseProvider>
-            <Routes>
-              <Route path="edit/:id" element={<EditExpense />} />
-            </Routes>
-          </ExpenseProvider>
+          <CurrencyProvider>
+            <ExpenseProvider>
+              <Routes>
+                <Route path="edit/:id" element={<EditExpense />} />
+              </Routes>
+            </ExpenseProvider>
+          </CurrencyProvider>
         </MemoryRouter>,
       );
 
@@ -100,11 +108,13 @@ describe('FR-001: Edit Expense', () => {
 
       render(
         <MemoryRouter initialEntries={['/edit/1']}>
-          <ExpenseProvider>
-            <Routes>
-              <Route path="edit/:id" element={<EditExpense />} />
-            </Routes>
-          </ExpenseProvider>
+          <CurrencyProvider>
+            <ExpenseProvider>
+              <Routes>
+                <Route path="edit/:id" element={<EditExpense />} />
+              </Routes>
+            </ExpenseProvider>
+          </CurrencyProvider>
         </MemoryRouter>,
       );
 

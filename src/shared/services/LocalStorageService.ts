@@ -1,27 +1,36 @@
-import type { Expense, StorageSchema } from '../../features/expenses/types/expense';
+import type { Expense, BudgetLimit, CurrencyCode, StorageSchema } from '../../features/expenses/types/expense';
 import type { StorageService } from './StorageService';
 import { STORAGE_KEY, SCHEMA_VERSION, DEFAULT_CATEGORIES } from '../constants';
+
+function defaultSchema(): StorageSchema {
+  return {
+    version: SCHEMA_VERSION,
+    expenses: [],
+    categories: [...DEFAULT_CATEGORIES],
+    budgets: [],
+    theme: 'light',
+    baseCurrency: 'EUR',
+  };
+}
 
 function readStorage(): StorageSchema {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { version: SCHEMA_VERSION, expenses: [], categories: [...DEFAULT_CATEGORIES] };
+    if (!raw) return defaultSchema();
     const data = JSON.parse(raw);
     // Reject unknown future versions
-    if (data.version !== 1 && data.version !== SCHEMA_VERSION) {
-      return { version: SCHEMA_VERSION, expenses: [], categories: [...DEFAULT_CATEGORIES] };
-    }
-    // Migrate v1 → v2: add categories if missing
-    if (data.version === 1 || !data.categories) {
-      return {
-        version: SCHEMA_VERSION,
-        expenses: data.expenses || [],
-        categories: [...DEFAULT_CATEGORIES],
-      };
-    }
-    return data;
+    if (data.version > SCHEMA_VERSION) return defaultSchema();
+    // Migrate older versions
+    return {
+      version: SCHEMA_VERSION,
+      expenses: data.expenses || [],
+      categories: data.categories || [...DEFAULT_CATEGORIES],
+      budgets: data.budgets || [],
+      theme: data.theme || 'light',
+      baseCurrency: data.baseCurrency || 'EUR',
+    };
   } catch {
-    return { version: SCHEMA_VERSION, expenses: [], categories: [...DEFAULT_CATEGORIES] };
+    return defaultSchema();
   }
 }
 
@@ -47,6 +56,36 @@ export class LocalStorageService implements StorageService {
   saveCategories(categories: string[]): void {
     const data = readStorage();
     data.categories = categories;
+    writeStorage(data);
+  }
+
+  getBudgets(): BudgetLimit[] {
+    return readStorage().budgets;
+  }
+
+  saveBudgets(budgets: BudgetLimit[]): void {
+    const data = readStorage();
+    data.budgets = budgets;
+    writeStorage(data);
+  }
+
+  getTheme(): 'light' | 'dark' {
+    return readStorage().theme;
+  }
+
+  saveTheme(theme: 'light' | 'dark'): void {
+    const data = readStorage();
+    data.theme = theme;
+    writeStorage(data);
+  }
+
+  getBaseCurrency(): CurrencyCode {
+    return readStorage().baseCurrency;
+  }
+
+  saveBaseCurrency(currency: CurrencyCode): void {
+    const data = readStorage();
+    data.baseCurrency = currency;
     writeStorage(data);
   }
 

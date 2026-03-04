@@ -11,6 +11,7 @@ const mockExpenses: Expense[] = [
     description: 'Groceries',
     category: 'Food',
     date: '2026-02-15',
+    currency: 'EUR',
     createdAt: '2026-02-15T10:00:00.000Z',
   },
   {
@@ -19,6 +20,7 @@ const mockExpenses: Expense[] = [
     description: 'Metro pass',
     category: 'Transport',
     date: '2026-03-01',
+    currency: 'EUR',
     createdAt: '2026-03-01T08:00:00.000Z',
   },
   {
@@ -27,6 +29,7 @@ const mockExpenses: Expense[] = [
     description: 'Concert tickets',
     category: 'Entertainment',
     date: '2026-01-20',
+    currency: 'EUR',
     createdAt: '2026-01-20T14:00:00.000Z',
   },
 ];

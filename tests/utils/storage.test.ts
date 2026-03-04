@@ -20,6 +20,7 @@ describe('StorageService', () => {
           description: 'Groceries',
           category: 'Food',
           date: '2026-03-04',
+          currency: 'EUR',
           createdAt: '2026-03-04T10:00:00.000Z',
         },
         {
@@ -35,7 +36,7 @@ describe('StorageService', () => {
 
       localStorage.setItem(
         'calcapp-data',
-        JSON.stringify({ version: 2, expenses, categories: ['Food', 'Transport', 'Housing', 'Entertainment', 'Other'] }),
+        JSON.stringify({ version: 4, expenses, categories: ['Food', 'Transport', 'Housing', 'Entertainment', 'Other'], budgets: [], theme: 'light', baseCurrency: 'EUR' }),
       );
 
       const result = getExpenses();
@@ -49,7 +50,7 @@ describe('StorageService', () => {
       expect(result).toEqual([]);
     });
 
-    it('handles missing schema version by returning empty array', () => {
+    it('handles unknown future schema version by returning empty array', () => {
       localStorage.setItem(
         'calcapp-data',
         JSON.stringify({ version: 999, expenses: [{ id: 'x' }] }),
@@ -69,6 +70,7 @@ describe('StorageService', () => {
           description: 'Rent',
           category: 'Housing',
           date: '2026-03-01',
+          currency: 'EUR',
           createdAt: '2026-03-01T00:00:00.000Z',
         },
       ];
@@ -79,7 +81,7 @@ describe('StorageService', () => {
       expect(raw).not.toBeNull();
 
       const parsed = JSON.parse(raw!);
-      expect(parsed.version).toBe(2);
+      expect(parsed.version).toBe(4);
       expect(parsed.expenses).toEqual(expenses);
     });
   });
@@ -87,7 +89,7 @@ describe('StorageService', () => {
   describe('getSchemaVersion()', () => {
     it('returns current schema version', () => {
       const version = getSchemaVersion();
-      expect(version).toBe(2);
+      expect(version).toBe(4);
     });
   });
 
@@ -98,9 +100,12 @@ describe('StorageService', () => {
 
     it('returns stored categories', () => {
       localStorage.setItem('calcapp-data', JSON.stringify({
-        version: 2,
+        version: 4,
         expenses: [],
-        categories: ['Food', 'Drinks', 'Other']
+        categories: ['Food', 'Drinks', 'Other'],
+        budgets: [],
+        theme: 'light',
+        baseCurrency: 'EUR'
       }));
       expect(getCategories()).toEqual(['Food', 'Drinks', 'Other']);
     });

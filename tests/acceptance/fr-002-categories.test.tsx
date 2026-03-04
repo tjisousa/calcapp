@@ -113,6 +113,7 @@ describe('FR-002: Category Management', () => {
           description: 'Weekly groceries',
           category: 'Groceries',
           date: '2026-03-01',
+          currency: 'EUR',
           createdAt: '2026-03-01T10:00:00.000Z',
         },
         {
@@ -121,6 +122,7 @@ describe('FR-002: Category Management', () => {
           description: 'Snacks',
           category: 'Groceries',
           date: '2026-03-02',
+          currency: 'EUR',
           createdAt: '2026-03-02T10:00:00.000Z',
         },
         {
@@ -129,6 +131,7 @@ describe('FR-002: Category Management', () => {
           description: 'Bus',
           category: 'Transport',
           date: '2026-03-03',
+          currency: 'EUR',
           createdAt: '2026-03-03T10:00:00.000Z',
         },
       ];
@@ -169,6 +172,7 @@ describe('FR-002: Category Management', () => {
           description: 'Weekly groceries',
           category: 'Groceries',
           date: '2026-03-01',
+          currency: 'EUR',
           createdAt: '2026-03-01T10:00:00.000Z',
         },
         {
@@ -177,6 +181,7 @@ describe('FR-002: Category Management', () => {
           description: 'More groceries',
           category: 'Groceries',
           date: '2026-03-02',
+          currency: 'EUR',
           createdAt: '2026-03-02T10:00:00.000Z',
         },
       ];

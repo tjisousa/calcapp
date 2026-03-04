@@ -1,5 +1,6 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import ExpenseForm from '../../src/features/expenses/components/ExpenseForm';
+import { CurrencyProvider } from '../../src/features/currency';
 import type { Expense } from '../../src/features/expenses/types/expense';
 
 function todayISO(): string {
@@ -8,6 +9,14 @@ function todayISO(): string {
   const mm = String(d.getMonth() + 1).padStart(2, '0');
   const dd = String(d.getDate()).padStart(2, '0');
   return `${yyyy}-${mm}-${dd}`;
+}
+
+function renderForm(props: { onSubmit: (e: Expense) => void; initialExpense?: Expense; categories?: string[] }) {
+  return render(
+    <CurrencyProvider>
+      <ExpenseForm {...props} />
+    </CurrencyProvider>
+  );
 }
 
 describe('ExpenseForm', () => {
@@ -19,28 +28,28 @@ describe('ExpenseForm', () => {
 
   describe('rendering', () => {
     it('renders an amount number input', () => {
-      render(<ExpenseForm onSubmit={mockOnSubmit} />);
+      renderForm({ onSubmit: mockOnSubmit });
       const input = screen.getByLabelText(/amount/i);
       expect(input).toBeInTheDocument();
       expect(input).toHaveAttribute('type', 'number');
     });
 
     it('renders a description text input', () => {
-      render(<ExpenseForm onSubmit={mockOnSubmit} />);
+      renderForm({ onSubmit: mockOnSubmit });
       const input = screen.getByLabelText(/description/i);
       expect(input).toBeInTheDocument();
       expect(input).toHaveAttribute('type', 'text');
     });
 
     it('renders a category select dropdown', () => {
-      render(<ExpenseForm onSubmit={mockOnSubmit} />);
+      renderForm({ onSubmit: mockOnSubmit });
       const select = screen.getByLabelText(/category/i);
       expect(select).toBeInTheDocument();
       expect(select.tagName).toBe('SELECT');
     });
 
     it('renders a date input', () => {
-      render(<ExpenseForm onSubmit={mockOnSubmit} />);
+      renderForm({ onSubmit: mockOnSubmit });
       const input = screen.getByLabelText(/date/i);
       expect(input).toBeInTheDocument();
       expect(input).toHaveAttribute('type', 'date');
@@ -49,7 +58,7 @@ describe('ExpenseForm', () => {
 
   describe('category dropdown options', () => {
     it('contains Food, Transport, Housing, Entertainment, Other', () => {
-      render(<ExpenseForm onSubmit={mockOnSubmit} />);
+      renderForm({ onSubmit: mockOnSubmit });
       const select = screen.getByLabelText(/category/i);
       const options = Array.from(select.querySelectorAll('option'));
       const values = options.map((o) => o.textContent);
@@ -64,7 +73,7 @@ describe('ExpenseForm', () => {
 
   describe('date default value', () => {
     it('defaults to today', () => {
-      render(<ExpenseForm onSubmit={mockOnSubmit} />);
+      renderForm({ onSubmit: mockOnSubmit });
       const dateInput = screen.getByLabelText(/date/i) as HTMLInputElement;
       expect(dateInput.value).toBe(todayISO());
     });
@@ -72,7 +81,7 @@ describe('ExpenseForm', () => {
 
   describe('validation', () => {
     it('shows error when amount is empty and form is submitted', () => {
-      render(<ExpenseForm onSubmit={mockOnSubmit} />);
+      renderForm({ onSubmit: mockOnSubmit });
       const descInput = screen.getByLabelText(/description/i);
       fireEvent.change(descInput, { target: { value: 'Coffee' } });
 
@@ -84,7 +93,7 @@ describe('ExpenseForm', () => {
     });
 
     it('shows error when description is empty and form is submitted', () => {
-      render(<ExpenseForm onSubmit={mockOnSubmit} />);
+      renderForm({ onSubmit: mockOnSubmit });
       const amountInput = screen.getByLabelText(/amount/i);
       fireEvent.change(amountInput, { target: { value: '25.00' } });
 
@@ -96,7 +105,7 @@ describe('ExpenseForm', () => {
     });
 
     it('shows error when amount is zero', () => {
-      render(<ExpenseForm onSubmit={mockOnSubmit} />);
+      renderForm({ onSubmit: mockOnSubmit });
       const amountInput = screen.getByLabelText(/amount/i);
       const descInput = screen.getByLabelText(/description/i);
 
@@ -113,12 +122,11 @@ describe('ExpenseForm', () => {
 
   describe('successful submission', () => {
     it('calls onSubmit with correct expense data', () => {
-      // Stub crypto.randomUUID for deterministic id
       const uuidSpy = vi.spyOn(crypto, 'randomUUID').mockReturnValue(
         'test-uuid-1234' as ReturnType<typeof crypto.randomUUID>,
       );
 
-      render(<ExpenseForm onSubmit={mockOnSubmit} />);
+      renderForm({ onSubmit: mockOnSubmit });
 
       fireEvent.change(screen.getByLabelText(/amount/i), {
         target: { value: '42.50' },
@@ -144,13 +152,14 @@ describe('ExpenseForm', () => {
       expect(submitted.description).toBe('Groceries');
       expect(submitted.category).toBe('Food');
       expect(submitted.date).toBe('2026-03-04');
+      expect(submitted.currency).toBe('EUR');
       expect(submitted.createdAt).toBeDefined();
 
       uuidSpy.mockRestore();
     });
 
     it('clears form after successful submit', () => {
-      render(<ExpenseForm onSubmit={mockOnSubmit} />);
+      renderForm({ onSubmit: mockOnSubmit });
 
       fireEvent.change(screen.getByLabelText(/amount/i), {
         target: { value: '10' },
@@ -188,13 +197,12 @@ describe('ExpenseForm', () => {
       description: 'Monthly gym',
       category: 'Entertainment',
       date: '2026-02-15',
+      currency: 'EUR',
       createdAt: '2026-02-15T09:00:00.000Z',
     };
 
     it('pre-fills form with initialExpense data', () => {
-      render(
-        <ExpenseForm onSubmit={mockOnSubmit} initialExpense={existingExpense} />,
-      );
+      renderForm({ onSubmit: mockOnSubmit, initialExpense: existingExpense });
 
       expect(screen.getByLabelText(/amount/i)).toHaveValue(75.25);
       expect(screen.getByLabelText(/description/i)).toHaveValue('Monthly gym');
@@ -203,11 +211,8 @@ describe('ExpenseForm', () => {
     });
 
     it('submits with same id and createdAt when editing', () => {
-      render(
-        <ExpenseForm onSubmit={mockOnSubmit} initialExpense={existingExpense} />,
-      );
+      renderForm({ onSubmit: mockOnSubmit, initialExpense: existingExpense });
 
-      // Change description to trigger a real edit
       fireEvent.change(screen.getByLabelText(/description/i), {
         target: { value: 'Updated gym membership' },
       });
@@ -225,9 +230,7 @@ describe('ExpenseForm', () => {
     });
 
     it('shows "Save Changes" button text when editing', () => {
-      render(
-        <ExpenseForm onSubmit={mockOnSubmit} initialExpense={existingExpense} />,
-      );
+      renderForm({ onSubmit: mockOnSubmit, initialExpense: existingExpense });
 
       expect(
         screen.getByRole('button', { name: /save changes/i }),
@@ -239,13 +242,11 @@ describe('ExpenseForm', () => {
 
     it('uses custom categories when provided', () => {
       const customCategories = ['Gym', 'Books', 'Misc'];
-      render(
-        <ExpenseForm
-          onSubmit={mockOnSubmit}
-          initialExpense={{ ...existingExpense, category: 'Gym' }}
-          categories={customCategories}
-        />,
-      );
+      renderForm({
+        onSubmit: mockOnSubmit,
+        initialExpense: { ...existingExpense, category: 'Gym' },
+        categories: customCategories,
+      });
 
       const select = screen.getByLabelText(/category/i);
       const options = Array.from(select.querySelectorAll('option'));

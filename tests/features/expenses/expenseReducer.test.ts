@@ -7,6 +7,7 @@ const mockExpense: Expense = {
   description: 'Lunch',
   category: 'Food',
   date: '2026-03-01',
+  currency: 'EUR',
   createdAt: '2026-03-01T12:00:00.000Z',
 };
 
@@ -22,6 +23,7 @@ describe('expenseReducer', () => {
       description: 'Coffee',
       category: 'Food',
       date: '2026-03-02',
+      currency: 'EUR',
       createdAt: '2026-03-02T08:00:00.000Z',
     };
 
@@ -63,6 +65,7 @@ describe('expenseReducer', () => {
         description: 'Rent',
         category: 'Housing',
         date: '2026-03-01',
+        currency: 'EUR',
         createdAt: '2026-03-01T00:00:00.000Z',
       },
     ];

@@ -1,6 +1,7 @@
 import { createBrowserRouter, RouterProvider } from 'react-router';
 import { ErrorBoundary } from './shared/components/ErrorBoundary';
 import { ThemeProvider } from './features/theme';
+import { CurrencyProvider } from './features/currency';
 import { ExpenseProvider } from './features/expenses';
 import Layout from './shared/components/Layout';
 import Dashboard from './pages/Dashboard';
@@ -25,9 +26,11 @@ export default function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider>
-        <ExpenseProvider>
-          <RouterProvider router={router} />
-        </ExpenseProvider>
+        <CurrencyProvider>
+          <ExpenseProvider>
+            <RouterProvider router={router} />
+          </ExpenseProvider>
+        </CurrencyProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );

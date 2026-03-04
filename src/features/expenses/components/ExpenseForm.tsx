@@ -1,12 +1,15 @@
 import { useState } from 'react';
-import type { Expense } from '../types/expense';
+import type { Expense, CurrencyCode } from '../types/expense';
 import { DEFAULT_CATEGORIES } from '../../../shared/constants';
+import { useCurrencyState } from '../../currency/context/CurrencyContext';
 
 interface ExpenseFormProps {
   onSubmit: (expense: Expense) => void;
   initialExpense?: Expense;
   categories?: string[];
 }
+
+const CURRENCIES: CurrencyCode[] = ['EUR', 'USD', 'GBP', 'CHF'];
 
 function todayISO(): string {
   const d = new Date();
@@ -19,11 +22,13 @@ function todayISO(): string {
 export default function ExpenseForm({ onSubmit, initialExpense, categories }: ExpenseFormProps) {
   const isEditing = !!initialExpense;
   const categoryList = categories ?? [...DEFAULT_CATEGORIES];
+  const { baseCurrency, rates } = useCurrencyState();
 
   const [amount, setAmount] = useState(initialExpense ? String(initialExpense.amount) : '');
   const [description, setDescription] = useState(initialExpense?.description ?? '');
   const [category, setCategory] = useState(initialExpense?.category ?? categoryList[0] ?? '');
   const [date, setDate] = useState(initialExpense?.date ?? todayISO());
+  const [currency, setCurrency] = useState<CurrencyCode>(initialExpense?.currency ?? baseCurrency);
   const [error, setError] = useState('');
 
   function handleSubmit(e: React.FormEvent) {
@@ -42,23 +47,27 @@ export default function ExpenseForm({ onSubmit, initialExpense, categories }: Ex
       return;
     }
 
+    const exchangeRate = rates?.rates[currency] ?? 1;
+
     const expense: Expense = {
       id: isEditing ? initialExpense.id : crypto.randomUUID(),
       amount: parsedAmount,
       description: description.trim(),
       category,
       date,
+      currency,
+      exchangeRate,
       createdAt: isEditing ? initialExpense.createdAt : new Date().toISOString(),
     };
 
     onSubmit(expense);
 
-    // Only clear form for new expenses; parent handles navigation for edits
     if (!isEditing) {
       setAmount('');
       setDescription('');
       setCategory(categoryList[0] ?? '');
       setDate(todayISO());
+      setCurrency(baseCurrency);
       setError('');
     }
   }
@@ -69,15 +78,27 @@ export default function ExpenseForm({ onSubmit, initialExpense, categories }: Ex
 
       <div>
         <label htmlFor="expense-amount">Amount</label>
-        <input
-          id="expense-amount"
-          type="number"
-          min="0.01"
-          step="0.01"
-          value={amount}
-          onChange={(e) => setAmount(e.target.value)}
-          aria-describedby={error ? 'form-error' : undefined}
-        />
+        <div style={{ display: 'flex', gap: '0.5rem' }}>
+          <input
+            id="expense-amount"
+            type="number"
+            min="0.01"
+            step="0.01"
+            value={amount}
+            onChange={(e) => setAmount(e.target.value)}
+            aria-describedby={error ? 'form-error' : undefined}
+            style={{ flex: 1 }}
+          />
+          <select
+            value={currency}
+            onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+            aria-label="Currency"
+          >
+            {CURRENCIES.map((c) => (
+              <option key={c} value={c}>{c}</option>
+            ))}
+          </select>
+        </div>
       </div>
 
       <div>

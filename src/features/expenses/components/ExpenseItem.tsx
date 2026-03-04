@@ -6,6 +6,13 @@ interface ExpenseItemProps {
   onDelete: (id: string) => void;
 }
 
+const CURRENCY_SYMBOLS: Record<string, string> = {
+  EUR: '\u20AC',
+  USD: '$',
+  GBP: '\u00A3',
+  CHF: 'CHF\u00A0',
+};
+
 export default function ExpenseItem({ expense, onDelete }: ExpenseItemProps) {
   const handleDelete = () => {
     if (window.confirm('Are you sure?')) {
@@ -13,7 +20,8 @@ export default function ExpenseItem({ expense, onDelete }: ExpenseItemProps) {
     }
   };
 
-  const formattedAmount = `€${expense.amount.toFixed(2)}`;
+  const symbol = CURRENCY_SYMBOLS[expense.currency] ?? '';
+  const formattedAmount = `${symbol}${expense.amount.toFixed(2)}`;
 
   return (
     <li className="expense-item">

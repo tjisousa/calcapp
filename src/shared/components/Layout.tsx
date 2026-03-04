@@ -1,5 +1,6 @@
 import { Link, Outlet } from 'react-router';
 import { ThemeToggle } from '../../features/theme';
+import { CurrencySelector } from '../../features/currency';
 
 export default function Layout() {
   return (
@@ -10,6 +11,7 @@ export default function Layout() {
           <Link to="/">Dashboard</Link>
           <Link to="/add">Add Expense</Link>
           <Link to="/categories">Categories</Link>
+          <CurrencySelector />
           <ThemeToggle />
         </div>
       </nav>
