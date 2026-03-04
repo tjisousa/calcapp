@@ -11,6 +11,7 @@ export default function Layout() {
           <Link to="/">Dashboard</Link>
           <Link to="/add">Add Expense</Link>
           <Link to="/budget">Budget</Link>
+          <Link to="/charts">Charts</Link>
           <Link to="/categories">Categories</Link>
           <CurrencySelector />
           <ThemeToggle />

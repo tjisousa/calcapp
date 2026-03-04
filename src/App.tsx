@@ -10,6 +10,7 @@ import AddExpense from './pages/AddExpense';
 import EditExpense from './pages/EditExpense';
 import Categories from './pages/Categories';
 import BudgetPage from './pages/BudgetPage';
+import ChartsPage from './pages/ChartsPage';
 
 const router = createBrowserRouter([
   {
@@ -21,6 +22,7 @@ const router = createBrowserRouter([
       { path: 'edit/:id', element: <EditExpense /> },
       { path: 'categories', element: <Categories /> },
       { path: 'budget', element: <BudgetPage /> },
+      { path: 'charts', element: <ChartsPage /> },
     ],
   },
 ]);
