@@ -240,6 +240,24 @@ describe('ExpenseForm', () => {
       ).not.toBeInTheDocument();
     });
 
+    it('pre-fills recurring fields when editing a recurring expense', () => {
+      const recurringExpense: Expense = {
+        ...existingExpense,
+        recurring: {
+          frequency: 'weekly',
+          startDate: '2026-02-15',
+          endDate: '2026-06-15',
+          isGenerated: false,
+        },
+      };
+      renderForm({ onSubmit: mockOnSubmit, initialExpense: recurringExpense });
+
+      const checkbox = screen.getByLabelText(/make recurring/i) as HTMLInputElement;
+      expect(checkbox.checked).toBe(true);
+      expect(screen.getByLabelText(/frequency/i)).toHaveValue('weekly');
+      expect(screen.getByLabelText(/end date/i)).toHaveValue('2026-06-15');
+    });
+
     it('uses custom categories when provided', () => {
       const customCategories = ['Gym', 'Books', 'Misc'];
       renderForm({
@@ -253,6 +271,36 @@ describe('ExpenseForm', () => {
       const values = options.map((o) => o.textContent);
 
       expect(values).toEqual(['Gym', 'Books', 'Misc']);
+    });
+  });
+
+  describe('recurring toggle', () => {
+    it('does not show recurring options by default', () => {
+      renderForm({ onSubmit: mockOnSubmit });
+      expect(screen.queryByLabelText(/frequency/i)).not.toBeInTheDocument();
+    });
+
+    it('shows recurring options when checkbox is checked', () => {
+      renderForm({ onSubmit: mockOnSubmit });
+      fireEvent.click(screen.getByLabelText(/make recurring/i));
+      expect(screen.getByLabelText(/frequency/i)).toBeInTheDocument();
+      expect(screen.getByLabelText(/end date/i)).toBeInTheDocument();
+    });
+
+    it('includes recurring config in submitted expense', () => {
+      renderForm({ onSubmit: mockOnSubmit });
+
+      fireEvent.change(screen.getByLabelText(/amount/i), { target: { value: '100' } });
+      fireEvent.change(screen.getByLabelText(/description/i), { target: { value: 'Gym' } });
+      fireEvent.click(screen.getByLabelText(/make recurring/i));
+      fireEvent.change(screen.getByLabelText(/frequency/i), { target: { value: 'weekly' } });
+
+      fireEvent.click(screen.getByRole('button', { name: /add expense/i }));
+
+      const submitted = mockOnSubmit.mock.calls[0]![0];
+      expect(submitted.recurring).toBeDefined();
+      expect(submitted.recurring!.frequency).toBe('weekly');
+      expect(submitted.recurring!.isGenerated).toBe(false);
     });
   });
 });

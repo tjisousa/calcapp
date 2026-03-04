@@ -6,6 +6,7 @@ export interface ExpenseState {
 
 export type ExpenseAction =
   | { type: 'ADD_EXPENSE'; payload: Expense }
+  | { type: 'ADD_EXPENSES'; payload: Expense[] }
   | { type: 'EDIT_EXPENSE'; payload: Expense }
   | { type: 'DELETE_EXPENSE'; payload: string }
   | { type: 'SET_EXPENSES'; payload: Expense[] };
@@ -14,6 +15,8 @@ export function expenseReducer(state: ExpenseState, action: ExpenseAction): Expe
   switch (action.type) {
     case 'ADD_EXPENSE':
       return { ...state, expenses: [...state.expenses, action.payload] };
+    case 'ADD_EXPENSES':
+      return { ...state, expenses: [...state.expenses, ...action.payload] };
     case 'EDIT_EXPENSE':
       return {
         ...state,

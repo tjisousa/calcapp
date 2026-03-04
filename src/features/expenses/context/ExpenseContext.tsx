@@ -1,14 +1,32 @@
 import { createContext, useContext, useReducer, useEffect, type Dispatch, type ReactNode } from 'react';
 import { expenseReducer, type ExpenseState, type ExpenseAction } from './expenseReducer';
 import { storageService } from '../../../shared/services/LocalStorageService';
+import { generateRecurringInstances } from '../services/recurringService';
 
 const ExpenseStateContext = createContext<ExpenseState | null>(null);
 const ExpenseDispatchContext = createContext<Dispatch<ExpenseAction> | null>(null);
+
+function todayISO(): string {
+  const d = new Date();
+  const yyyy = d.getFullYear();
+  const mm = String(d.getMonth() + 1).padStart(2, '0');
+  const dd = String(d.getDate()).padStart(2, '0');
+  return `${yyyy}-${mm}-${dd}`;
+}
 
 export function ExpenseProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(expenseReducer, {
     expenses: storageService.getExpenses(),
   });
+
+  // Generate recurring instances on mount
+  useEffect(() => {
+    const generated = generateRecurringInstances(state.expenses, todayISO());
+    if (generated.length > 0) {
+      dispatch({ type: 'ADD_EXPENSES', payload: generated });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Sync to localStorage on state changes
   useEffect(() => {

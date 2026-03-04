@@ -22,11 +22,15 @@ export default function ExpenseItem({ expense, onDelete }: ExpenseItemProps) {
 
   const symbol = CURRENCY_SYMBOLS[expense.currency] ?? '';
   const formattedAmount = `${symbol}${expense.amount.toFixed(2)}`;
+  const isRecurring = !!expense.recurring;
 
   return (
     <li className="expense-item">
       <span className="expense-amount">{formattedAmount}</span>
-      <span className="expense-description">{expense.description}</span>
+      <span className="expense-description">
+        {expense.description}
+        {isRecurring && <span className="recurring-badge" title="Recurring expense"> ↻</span>}
+      </span>
       <span className="expense-category">{expense.category}</span>
       <span className="expense-date">{expense.date}</span>
       <Link to={`/edit/${expense.id}`}>Edit</Link>

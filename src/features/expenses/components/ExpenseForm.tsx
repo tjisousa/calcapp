@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import type { Expense, CurrencyCode } from '../types/expense';
+import type { Expense, CurrencyCode, RecurringConfig } from '../types/expense';
 import { DEFAULT_CATEGORIES } from '../../../shared/constants';
 import { useCurrencyState } from '../../currency/context/CurrencyContext';
 
@@ -29,9 +29,12 @@ export default function ExpenseForm({ onSubmit, initialExpense, categories }: Ex
   const [category, setCategory] = useState(initialExpense?.category ?? categoryList[0] ?? '');
   const [date, setDate] = useState(initialExpense?.date ?? todayISO());
   const [currency, setCurrency] = useState<CurrencyCode>(initialExpense?.currency ?? baseCurrency);
+  const [isRecurring, setIsRecurring] = useState(!!initialExpense?.recurring && !initialExpense.recurring.isGenerated);
+  const [frequency, setFrequency] = useState<RecurringConfig['frequency']>(initialExpense?.recurring?.frequency ?? 'monthly');
+  const [recurringEndDate, setRecurringEndDate] = useState(initialExpense?.recurring?.endDate ?? '');
   const [error, setError] = useState('');
 
-  function handleSubmit(e: React.FormEvent) {
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError('');
 
@@ -60,6 +63,15 @@ export default function ExpenseForm({ onSubmit, initialExpense, categories }: Ex
       createdAt: isEditing ? initialExpense.createdAt : new Date().toISOString(),
     };
 
+    if (isRecurring) {
+      expense.recurring = {
+        frequency,
+        startDate: date,
+        endDate: recurringEndDate || undefined,
+        isGenerated: false,
+      };
+    }
+
     onSubmit(expense);
 
     if (!isEditing) {
@@ -68,6 +80,9 @@ export default function ExpenseForm({ onSubmit, initialExpense, categories }: Ex
       setCategory(categoryList[0] ?? '');
       setDate(todayISO());
       setCurrency(baseCurrency);
+      setIsRecurring(false);
+      setFrequency('monthly');
+      setRecurringEndDate('');
       setError('');
     }
   }
@@ -136,6 +151,43 @@ export default function ExpenseForm({ onSubmit, initialExpense, categories }: Ex
           onChange={(e) => setDate(e.target.value)}
         />
       </div>
+
+      <div className="recurring-toggle">
+        <label>
+          <input
+            type="checkbox"
+            checked={isRecurring}
+            onChange={(e) => setIsRecurring(e.target.checked)}
+          />
+          {' '}Make recurring
+        </label>
+      </div>
+
+      {isRecurring && (
+        <div className="recurring-options">
+          <div>
+            <label htmlFor="recurring-frequency">Frequency</label>
+            <select
+              id="recurring-frequency"
+              value={frequency}
+              onChange={(e) => setFrequency(e.target.value as RecurringConfig['frequency'])}
+            >
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+            </select>
+          </div>
+          <div>
+            <label htmlFor="recurring-end-date">End date (optional)</label>
+            <input
+              id="recurring-end-date"
+              type="date"
+              value={recurringEndDate}
+              onChange={(e) => setRecurringEndDate(e.target.value)}
+            />
+          </div>
+        </div>
+      )}
 
       <button type="submit">{isEditing ? 'Save Changes' : 'Add Expense'}</button>
     </form>
