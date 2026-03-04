@@ -319,6 +319,28 @@ body {
   margin-bottom: 0.25rem;
 }
 
+/* Date Range Filter */
+.date-range-filter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.date-range-filter input[type="date"] {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+.date-range-filter label {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
 /* Budget */
 .budget-alerts {
   margin-bottom: 1rem;
