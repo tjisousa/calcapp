@@ -1,73 +1,48 @@
-# React + TypeScript + Vite
+# CalcApp Expense Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Training material for the VibeEngineering course.
 
-Currently, two official plugins are available:
+## What's in this branch (`v3-architecture`)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+Refactored from a flat component structure to a feature-based architecture with proper separation of concerns.
 
-## React Compiler
+- Feature-based folder layout (`src/features/expenses/`, `src/features/categories/`)
+- Split context pattern (separate state and dispatch contexts to avoid unnecessary re-renders)
+- `useReducer` for state management instead of `useState`
+- `StorageService` interface with `LocalStorageService` implementation
+- Shared hooks (`useLocalStorage`, `useSearch`), constants, and error boundaries
+- Barrel exports (`index.ts`) for each feature module
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Quick Start
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Open http://localhost:5173
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Scripts
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Development server |
+| `npm run build` | TypeScript check + production build |
+| `npm run test` | Unit tests (watch mode) |
+| `npm run test:run` | Unit tests (single run) |
+| `npm run lint` | ESLint check |
+
+## Tech Stack
+
+Vite 7, React 19, TypeScript 5.9, React Router 7, Vitest 4
+
+## Branch Guide
+
+| Branch | Session | Focus |
+|--------|---------|-------|
+| `v0-plans` | — | Implementation plans |
+| `v1-skeleton` | Session 2 | CRUD, routing, TDD |
+| `v2-requirements` | Session 3 | FRs, NFRs, V&V |
+| **`v3-architecture`** | **Session 4 Iter 2** | **Refactoring** |
+| `v4-features` | Session 4 Iter 3 | Advanced features |
+| `v5-production` | Session 4 Iter 4 | Quality + production |
