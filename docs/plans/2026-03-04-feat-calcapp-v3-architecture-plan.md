@@ -554,19 +554,19 @@ No new dependencies. The refactoring uses only React built-in APIs:
 
 ## Acceptance Criteria
 
-- [ ] All existing features work identically (no regressions)
-- [ ] Feature-based folder structure is in place (`src/features/`, `src/shared/`)
-- [ ] State managed via `useReducer` + split Context (separate `ExpenseStateContext` / `ExpenseDispatchContext`)
-- [ ] Custom hooks extracted: `useExpenses`, `useCategories`, `useLocalStorage`, `useSearch`
-- [ ] `StorageService` interface with `LocalStorageService` implementation
-- [ ] Error boundaries catch and display errors gracefully (FallbackUI)
-- [ ] No prop drilling — context provides state
-- [ ] All existing tests pass (updated for new structure)
-- [ ] New tests added: reducer, ErrorBoundary, useSearch
-- [ ] Barrel exports (`index.ts`) for each feature module
-- [ ] TypeScript strict mode enabled with no `any` types
-- [ ] Constants centralized (no hardcoded strings in components)
-- [ ] Refactoring done in 2 commits: file moves first, then code changes
+- [x] All existing features work identically (no regressions)
+- [x] Feature-based folder structure is in place (`src/features/`, `src/shared/`)
+- [x] State managed via `useReducer` + split Context (separate `ExpenseStateContext` / `ExpenseDispatchContext`)
+- [x] Custom hooks extracted: `useExpenses`, `useCategories`, `useLocalStorage`, `useSearch`
+- [x] `StorageService` interface with `LocalStorageService` implementation
+- [x] Error boundaries catch and display errors gracefully (FallbackUI)
+- [x] No prop drilling — context provides state
+- [x] All existing tests pass (updated for new structure)
+- [x] New tests added: reducer, ErrorBoundary, useSearch
+- [x] Barrel exports (`index.ts`) for each feature module
+- [x] TypeScript strict mode enabled with no `any` types
+- [x] Constants centralized (no hardcoded strings in components)
+- [x] Refactoring done in 2 commits: file moves first, then code changes
 
 ## Verification
 
