@@ -28,6 +28,15 @@ describe('BudgetAlert', () => {
     expect(screen.getByText(/budget exceeded: food/i)).toBeInTheDocument();
   });
 
+  it('shows warning (not exceeded) when exactly at 100%', () => {
+    // Food: spent 105, limit 105 → exactly 100%
+    const budgets: BudgetLimit[] = [{ category: 'Food', month, limit: 105 }];
+    render(<BudgetAlert expenses={expenses} budgets={budgets} month={month} />);
+
+    expect(screen.getByText(/budget warning: food/i)).toBeInTheDocument();
+    expect(screen.queryByText(/budget exceeded/i)).not.toBeInTheDocument();
+  });
+
   it('does not show alert when under 80%', () => {
     // Food: spent 105, limit 200 → 52.5%
     const budgets: BudgetLimit[] = [{ category: 'Food', month, limit: 200 }];

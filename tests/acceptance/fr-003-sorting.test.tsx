@@ -2,6 +2,7 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import ExpenseList from '../../src/features/expenses/components/ExpenseList';
+import { CurrencyProvider } from '../../src/features/currency';
 import type { Expense } from '../../src/features/expenses/types/expense';
 
 const mockExpenses: Expense[] = [
@@ -49,9 +50,9 @@ function getExpenseDescriptions(): string[] {
 describe('FR-003: Sorting', () => {
   it('has sort controls for date, amount, and category', () => {
     render(
-      <MemoryRouter>
+      <CurrencyProvider><MemoryRouter>
         <ExpenseList expenses={mockExpenses} onDelete={vi.fn()} />
-      </MemoryRouter>,
+      </MemoryRouter></CurrencyProvider>,
     );
 
     expect(
@@ -67,9 +68,9 @@ describe('FR-003: Sorting', () => {
 
   it('defaults to sorting by date descending (newest first)', () => {
     render(
-      <MemoryRouter>
+      <CurrencyProvider><MemoryRouter>
         <ExpenseList expenses={mockExpenses} onDelete={vi.fn()} />
-      </MemoryRouter>,
+      </MemoryRouter></CurrencyProvider>,
     );
 
     const descriptions = getExpenseDescriptions();
@@ -84,9 +85,9 @@ describe('FR-003: Sorting', () => {
   it('sorts by date ascending when clicking the Date button', async () => {
     const user = userEvent.setup();
     render(
-      <MemoryRouter>
+      <CurrencyProvider><MemoryRouter>
         <ExpenseList expenses={mockExpenses} onDelete={vi.fn()} />
-      </MemoryRouter>,
+      </MemoryRouter></CurrencyProvider>,
     );
 
     const dateButton = screen.getByRole('button', { name: /date/i });
@@ -105,9 +106,9 @@ describe('FR-003: Sorting', () => {
   it('sorts by date descending when clicking Date button twice', async () => {
     const user = userEvent.setup();
     render(
-      <MemoryRouter>
+      <CurrencyProvider><MemoryRouter>
         <ExpenseList expenses={mockExpenses} onDelete={vi.fn()} />
-      </MemoryRouter>,
+      </MemoryRouter></CurrencyProvider>,
     );
 
     const dateButton = screen.getByRole('button', { name: /date/i });
@@ -125,9 +126,9 @@ describe('FR-003: Sorting', () => {
   it('sorts by amount ascending when clicking Amount button', async () => {
     const user = userEvent.setup();
     render(
-      <MemoryRouter>
+      <CurrencyProvider><MemoryRouter>
         <ExpenseList expenses={mockExpenses} onDelete={vi.fn()} />
-      </MemoryRouter>,
+      </MemoryRouter></CurrencyProvider>,
     );
 
     const amountButton = screen.getByRole('button', { name: /amount/i });
@@ -145,9 +146,9 @@ describe('FR-003: Sorting', () => {
   it('sorts by amount descending when clicking Amount button twice', async () => {
     const user = userEvent.setup();
     render(
-      <MemoryRouter>
+      <CurrencyProvider><MemoryRouter>
         <ExpenseList expenses={mockExpenses} onDelete={vi.fn()} />
-      </MemoryRouter>,
+      </MemoryRouter></CurrencyProvider>,
     );
 
     const amountButton = screen.getByRole('button', { name: /amount/i });
@@ -166,9 +167,9 @@ describe('FR-003: Sorting', () => {
   it('sorts by category ascending when clicking Category button', async () => {
     const user = userEvent.setup();
     render(
-      <MemoryRouter>
+      <CurrencyProvider><MemoryRouter>
         <ExpenseList expenses={mockExpenses} onDelete={vi.fn()} />
-      </MemoryRouter>,
+      </MemoryRouter></CurrencyProvider>,
     );
 
     const categoryButton = screen.getByRole('button', {
@@ -188,9 +189,9 @@ describe('FR-003: Sorting', () => {
   it('sorts by category descending when clicking Category button twice', async () => {
     const user = userEvent.setup();
     render(
-      <MemoryRouter>
+      <CurrencyProvider><MemoryRouter>
         <ExpenseList expenses={mockExpenses} onDelete={vi.fn()} />
-      </MemoryRouter>,
+      </MemoryRouter></CurrencyProvider>,
     );
 
     const categoryButton = screen.getByRole('button', {

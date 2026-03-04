@@ -28,10 +28,10 @@ export default function BudgetAlert({ expenses, budgets, month }: BudgetAlertPro
       {alerts.map((alert) => (
         <div
           key={`${alert.category}-${alert.month}`}
-          className={`budget-alert ${alert.percentage >= 100 ? 'budget-alert-danger' : 'budget-alert-warning'}`}
+          className={`budget-alert ${alert.percentage > 100 ? 'budget-alert-danger' : 'budget-alert-warning'}`}
         >
           <strong>
-            {alert.percentage >= 100 ? 'Budget exceeded' : 'Budget warning'}: {alert.category}
+            {alert.percentage > 100 ? 'Budget exceeded' : 'Budget warning'}: {alert.category}
           </strong>
           <BudgetProgressBar spent={alert.spent} limit={alert.limit} />
         </div>

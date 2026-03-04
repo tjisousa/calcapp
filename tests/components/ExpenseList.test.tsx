@@ -1,6 +1,7 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import ExpenseList from '../../src/features/expenses/components/ExpenseList';
+import { CurrencyProvider } from '../../src/features/currency';
 import type { Expense } from '../../src/features/expenses/types/expense';
 
 const mockExpenses: Expense[] = [
@@ -36,9 +37,11 @@ const mockExpenses: Expense[] = [
 describe('ExpenseList', () => {
   it('renders a list of expenses correctly', () => {
     render(
+      <CurrencyProvider>
       <MemoryRouter>
         <ExpenseList expenses={mockExpenses} onDelete={vi.fn()} />
-      </MemoryRouter>,
+      </MemoryRouter>
+      </CurrencyProvider>,
     );
 
     expect(screen.getByText('Lunch')).toBeInTheDocument();
@@ -58,9 +61,11 @@ describe('ExpenseList', () => {
 
   it('shows empty state message when list is empty', () => {
     render(
+      <CurrencyProvider>
       <MemoryRouter>
         <ExpenseList expenses={[]} onDelete={vi.fn()} />
-      </MemoryRouter>,
+      </MemoryRouter>
+      </CurrencyProvider>,
     );
 
     expect(
@@ -73,9 +78,11 @@ describe('ExpenseList', () => {
 
   it('empty state includes a link to /add', () => {
     render(
+      <CurrencyProvider>
       <MemoryRouter>
         <ExpenseList expenses={[]} onDelete={vi.fn()} />
-      </MemoryRouter>,
+      </MemoryRouter>
+      </CurrencyProvider>,
     );
 
     const link = screen.getByRole('link', { name: /add your first/i });
@@ -84,9 +91,11 @@ describe('ExpenseList', () => {
 
   it('displays total at top', () => {
     render(
+      <CurrencyProvider>
       <MemoryRouter>
         <ExpenseList expenses={mockExpenses} onDelete={vi.fn()} />
-      </MemoryRouter>,
+      </MemoryRouter>
+      </CurrencyProvider>,
     );
 
     expect(screen.getByText(/total/i)).toBeInTheDocument();
@@ -94,9 +103,11 @@ describe('ExpenseList', () => {
 
   it('calculates total correctly', () => {
     render(
+      <CurrencyProvider>
       <MemoryRouter>
         <ExpenseList expenses={mockExpenses} onDelete={vi.fn()} />
-      </MemoryRouter>,
+      </MemoryRouter>
+      </CurrencyProvider>,
     );
 
     // 25.50 + 14.99 + 9.00 = 49.49
@@ -105,9 +116,11 @@ describe('ExpenseList', () => {
 
   it('has a delete button on each item', () => {
     render(
+      <CurrencyProvider>
       <MemoryRouter>
         <ExpenseList expenses={mockExpenses} onDelete={vi.fn()} />
-      </MemoryRouter>,
+      </MemoryRouter>
+      </CurrencyProvider>,
     );
 
     const deleteButtons = screen.getAllByRole('button', { name: /delete/i });
@@ -118,9 +131,11 @@ describe('ExpenseList', () => {
     const confirmSpy = vi.spyOn(window, 'confirm').mockReturnValue(false);
 
     render(
+      <CurrencyProvider>
       <MemoryRouter>
         <ExpenseList expenses={mockExpenses} onDelete={vi.fn()} />
-      </MemoryRouter>,
+      </MemoryRouter>
+      </CurrencyProvider>,
     );
 
     const deleteButtons = screen.getAllByRole('button', { name: /delete/i });
@@ -135,9 +150,11 @@ describe('ExpenseList', () => {
     const onDelete = vi.fn();
 
     render(
+      <CurrencyProvider>
       <MemoryRouter>
         <ExpenseList expenses={mockExpenses} onDelete={onDelete} />
-      </MemoryRouter>,
+      </MemoryRouter>
+      </CurrencyProvider>,
     );
 
     const deleteButtons = screen.getAllByRole('button', { name: /delete/i });
@@ -153,9 +170,11 @@ describe('ExpenseList', () => {
     const onDelete = vi.fn();
 
     render(
+      <CurrencyProvider>
       <MemoryRouter>
         <ExpenseList expenses={mockExpenses} onDelete={onDelete} />
-      </MemoryRouter>,
+      </MemoryRouter>
+      </CurrencyProvider>,
     );
 
     const deleteButtons = screen.getAllByRole('button', { name: /delete/i });

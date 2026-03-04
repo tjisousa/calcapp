@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router';
 import ExpenseList from '../../src/features/expenses/components/ExpenseList';
+import { CurrencyProvider } from '../../src/features/currency';
 import type { Expense } from '../../src/features/expenses/types/expense';
 
 const mockExpenses: Expense[] = [
@@ -37,9 +38,9 @@ const mockExpenses: Expense[] = [
 describe('FR-004: Search/Filter', () => {
   it('has a search input', () => {
     render(
-      <MemoryRouter>
+      <CurrencyProvider><MemoryRouter>
         <ExpenseList expenses={mockExpenses} onDelete={vi.fn()} />
-      </MemoryRouter>,
+      </MemoryRouter></CurrencyProvider>,
     );
 
     expect(
@@ -50,9 +51,9 @@ describe('FR-004: Search/Filter', () => {
   it('filters expenses by description (case-insensitive)', async () => {
     const user = userEvent.setup();
     render(
-      <MemoryRouter>
+      <CurrencyProvider><MemoryRouter>
         <ExpenseList expenses={mockExpenses} onDelete={vi.fn()} />
-      </MemoryRouter>,
+      </MemoryRouter></CurrencyProvider>,
     );
 
     const searchInput = screen.getByPlaceholderText(/search expenses/i);
@@ -65,9 +66,9 @@ describe('FR-004: Search/Filter', () => {
 
   it('shows all expenses when search is empty', () => {
     render(
-      <MemoryRouter>
+      <CurrencyProvider><MemoryRouter>
         <ExpenseList expenses={mockExpenses} onDelete={vi.fn()} />
-      </MemoryRouter>,
+      </MemoryRouter></CurrencyProvider>,
     );
 
     expect(screen.getByText('Lunch at cafe')).toBeInTheDocument();
@@ -78,9 +79,9 @@ describe('FR-004: Search/Filter', () => {
   it('shows "No expenses match your search" when no results', async () => {
     const user = userEvent.setup();
     render(
-      <MemoryRouter>
+      <CurrencyProvider><MemoryRouter>
         <ExpenseList expenses={mockExpenses} onDelete={vi.fn()} />
-      </MemoryRouter>,
+      </MemoryRouter></CurrencyProvider>,
     );
 
     const searchInput = screen.getByPlaceholderText(/search expenses/i);
@@ -94,9 +95,9 @@ describe('FR-004: Search/Filter', () => {
   it('updates total to reflect filtered results', async () => {
     const user = userEvent.setup();
     render(
-      <MemoryRouter>
+      <CurrencyProvider><MemoryRouter>
         <ExpenseList expenses={mockExpenses} onDelete={vi.fn()} />
-      </MemoryRouter>,
+      </MemoryRouter></CurrencyProvider>,
     );
 
     const searchInput = screen.getByPlaceholderText(/search expenses/i);
@@ -109,9 +110,9 @@ describe('FR-004: Search/Filter', () => {
   it('clear button clears search and shows all expenses', async () => {
     const user = userEvent.setup();
     render(
-      <MemoryRouter>
+      <CurrencyProvider><MemoryRouter>
         <ExpenseList expenses={mockExpenses} onDelete={vi.fn()} />
-      </MemoryRouter>,
+      </MemoryRouter></CurrencyProvider>,
     );
 
     const searchInput = screen.getByPlaceholderText(/search expenses/i);

@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import type { Expense } from '../types/expense';
 import ExpenseItem from './ExpenseItem';
 import SearchBar from '../../../shared/components/SearchBar';
+import { useCurrencyState } from '../../currency/context/CurrencyContext';
 
 type SortField = 'date' | 'amount' | 'category';
 type SortDirection = 'asc' | 'desc';
@@ -12,7 +13,15 @@ interface ExpenseListProps {
   onDelete: (id: string) => void;
 }
 
+const CURRENCY_SYMBOLS: Record<string, string> = {
+  EUR: '€',
+  USD: '$',
+  GBP: '£',
+  CHF: 'CHF\u00A0',
+};
+
 export default function ExpenseList({ expenses, onDelete }: ExpenseListProps) {
+  const { baseCurrency, rates } = useCurrencyState();
   const [sortField, setSortField] = useState<SortField>('date');
   const [sortDirection, setSortDirection] = useState<SortDirection>('desc');
   const [searchQuery, setSearchQuery] = useState('');
@@ -44,7 +53,11 @@ export default function ExpenseList({ expenses, onDelete }: ExpenseListProps) {
     return sortDirection === 'asc' ? cmp : -cmp;
   });
 
-  const total = filtered.reduce((sum, e) => sum + e.amount, 0);
+  const total = filtered.reduce((sum, e) => {
+    if (!rates || e.currency === baseCurrency) return sum + e.amount;
+    const fromRate = rates.rates[e.currency] ?? 1;
+    return sum + e.amount / fromRate;
+  }, 0);
 
   function handleSort(field: SortField) {
     if (field === sortField) {
@@ -58,7 +71,7 @@ export default function ExpenseList({ expenses, onDelete }: ExpenseListProps) {
   return (
     <div className="expense-list">
       <SearchBar onSearch={setSearchQuery} />
-      <h2>Total: &euro;{total.toFixed(2)}</h2>
+      <h2>Total: {CURRENCY_SYMBOLS[baseCurrency] ?? ''}{total.toFixed(2)}</h2>
 
       <div className="sort-controls">
         <span>Sort by: </span>
